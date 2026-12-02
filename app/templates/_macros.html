@@ -22,17 +22,26 @@
   <div class="col">
     <div class="card h-100">
       <div class="card-body d-flex flex-column">
-        {{ icon_heading(s.title, s.icon) }}
-        <p class="fw-semibold">{{ s.outcome | inline }}</p>
-        <ul class="d-flex flex-column gap-1 ps-3 small text-secondary-emphasis">
-          {% for d in s.deliverables %}
-          <li>{{ d | inline }}</li>
-          {% endfor %}
-        </ul>
-        <p class="fw-bold mb-2 mt-auto">{{ s.price }}</p>
-        {% call external_link(s.fiverr_href, 'btn btn-primary fw-bold rounded-4') -%}
-          View on Fiverr<span class="visually-hidden">: {{ s.title }}</span>
-        {%- endcall %}
+        <div class="d-flex flex-grow-1 gap-4">
+          <div class="col d-flex flex-column flex-grow-1">
+            {{ icon_heading(s.title, s.icon) }}
+            <p class="fw-semibold fst-italic">{{ s.outcome | inline }}</p>
+            <ul class="d-flex d-md-none d-xl-flex flex-column gap-1 ps-3 small text-secondary-emphasis">
+              {% for d in s.deliverables %}
+              <li>{{ d | inline }}</li>
+              {% endfor %}
+            </ul>
+            <p class="fw-bold mb-2 mt-auto">{{ s.price }}</p>
+            {% call external_link(s.fiverr_href, 'btn btn-primary fw-bold rounded-4') -%}
+              View on Fiverr<span class="visually-hidden">: {{ s.title }}</span>
+            {%- endcall %}
+          </div>
+          <ul class="col d-none d-md-flex d-xl-none flex-column gap-1 ps-3 small text-secondary-emphasis m-0 justify-content-center">
+            {% for d in s.deliverables %}
+            <li>{{ d | inline }}</li>
+            {% endfor %}
+          </ul>
+        </div>
       </div>
     </div>
   </div>

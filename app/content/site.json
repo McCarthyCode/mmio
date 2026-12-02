@@ -22,8 +22,7 @@
   },
   "nav": [
     { "id": "services", "label": "Services", "title": "Services", "llms": "Claude Code setup, Expo release pipeline, and Django deploy & fix, each booked on Fiverr" },
-    { "id": "work", "label": "Work", "title": "Work", "llms": "Demo repos, a video walkthrough and case studies" },
-    { "id": "approach", "label": "Approach", "title": "How I work", "llms": "Guardrails, tests and readable pull requests" },
+    { "id": "work", "label": "Work", "title": "Work", "llms": "Approach, demo repos, a video walkthrough and case studies" },
     { "id": "about", "label": "About", "title": "About", "llms": "Professional summary" }
   ],
   "extra_anchors": [
@@ -31,14 +30,14 @@
     { "id": "experience", "title": "Experience", "llms": "Professional experience, 2018-present" }
   ],
   "hero": {
-    "heading": "I set up AI coding agents, mobile release pipelines and Django deploys that just work.",
+    "heading": "I set up AI coding agents, mobile release pipelines, and Django deploys that just work.",
     "intro": "Fixed-scope jobs for founders and small teams, each delivered as a **tested, readable pull request** with a runbook you can keep.",
     "gigs_label": "View my gigs on Fiverr:"
   },
   "services": [
     {
       "title": "Claude Code setup",
-      "icon": "robot",
+      "icon": "claude",
       "outcome": "Your repo, ready for AI coding agents to do real work without going off the rails.",
       "deliverables": [
         "A `CLAUDE.md` written for your codebase and conventions",
@@ -65,7 +64,7 @@
     },
     {
       "title": "Django deploy & fix",
-      "icon": "server",
+      "icon": "braces-asterisk",
       "outcome": "Your Django app live, stable and deploying on every push.",
       "deliverables": [
         "Production settings: environment variables, static files, security headers",
@@ -79,6 +78,13 @@
     }
   ],
   "work": {
+    "approach": {
+      "points": [
+        { "title": "Guardrails", "icon": "shield-check", "body": "Hooks and permissions stop agents before risky commands, and every agent commit is labeled as the agent's." },
+        { "title": "Tests", "icon": "list-check", "body": "Changes ship with tests or a check you can rerun, so \"it works\" is something you can verify." },
+        { "title": "Readable PRs", "icon": "git", "body": "Small pull requests with a plain-English description and a runbook. You approve every merge." }
+      ]
+    },
     "demos": [
       {
         "repo": "claude-code-starter",
@@ -107,28 +113,7 @@
       "src": "demo.mp4",
       "poster": null,
       "captions": null
-    },
-    "case_studies": [
-      {
-        "title": "Django REST + Angular",
-        "client": null,
-        "stack": "Python/Django REST, PostgreSQL, Angular, Gunicorn, Nginx",
-        "body": "Sole developer for a client's web platform, from the Django REST API and PostgreSQL schema to the Angular front end and a Gunicorn + Nginx production deploy."
-      },
-      {
-        "title": "Medstrat / Zimmer Biomet: regulated, at scale",
-        "stack": "Python, DICOM, HIPAA, FDA 21 CFR Part 11",
-        "body": "Refactored 15+ Python daemons in the imaging pipelines of a HIPAA and FDA Part 11 regulated platform managing 2+ petabytes of protected health information."
-      }
-    ]
-  },
-  "approach": {
-    "tagline": "AI agents do the typing; I do the review.",
-    "points": [
-      { "title": "Guardrails", "icon": "shield-check", "body": "Hooks and permissions stop agents before risky commands, and every agent commit is labeled as the agent's." },
-      { "title": "Tests", "icon": "list-check", "body": "Changes ship with tests or a check you can rerun, so \"it works\" is something you can verify." },
-      { "title": "Readable PRs", "icon": "git", "body": "Small pull requests with a plain-English description and a runbook. You approve every merge." }
-    ]
+    }
   },
   "about": {
     "summary": "**Full-stack software engineer** in Chicago with {years}+ years building web applications in regulated **healthcare and commercial** environments, using **Angular, TypeScript and Python/Django** on **Docker, GCP and Kubernetes**.",
@@ -160,8 +145,8 @@
       ]
     },
     {
-      "start": { "year": 2025, "month": null },
-      "end": { "year": 2026, "month": null },
+      "start": { "year": 2025, "month": 1 },
+      "end": { "year": 2026, "month": 8 },
       "company": "Professional Development",
       "company_note": null,
       "role": "Web Application Developer",
@@ -171,8 +156,8 @@
       ]
     },
     {
-      "start": { "year": 2022, "month": null },
-      "end": { "year": 2025, "month": null },
+      "start": { "year": 2022, "month": 9 },
+      "end": { "year": 2025, "month": 1 },
       "company": "Zimmer Biomet",
       "company_note": "(acquired Medstrat)",
       "role": "Software Engineer",
@@ -186,7 +171,7 @@
     },
     {
       "start": { "year": 2018, "month": 3 },
-      "end": { "year": 2022, "month": null },
+      "end": { "year": 2022, "month": 9 },
       "company": "McCarthy Code",
       "company_note": "(Independent Consulting Practice)",
       "role": "Full-stack Web Developer",

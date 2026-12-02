@@ -114,20 +114,9 @@
                 </ul>
               </div>
               <div id="hero" class="col col-12 col-lg-9 mt-lg-5 offset-lg-3 ps-lg-5">
-                <h2 class="fs-1 mb-4">{{ c.hero.heading }}</h2>
                 <div class="card p-3">
-                  <p class="text-body-secondary">{{ c.hero.intro | inline }}</p>
-                  <p id="hero-gigs-label" class="fw-bold mb-2">{{ c.hero.gigs_label }}</p>
-                  <ul class="d-flex flex-column flex-sm-row flex-wrap gap-2 list-unstyled mb-0" aria-labelledby="hero-gigs-label">
-                    {% for s in c.services %}
-                    <li>
-                      {% call m.external_link(s.fiverr_href, 'btn btn-primary fw-bold rounded-4 w-100') -%}
-                        <i class="bi bi-{{ s.icon }} me-1" aria-hidden="true"></i>
-                        {{ s.title }}<span class="visually-hidden"> on Fiverr</span>
-                      {%- endcall %}
-                    </li>
-                    {% endfor %}
-                  </ul>
+                  <h2 class="fs-4 mb-4">{{ c.hero.heading }}</h2>
+                  <p class="text-body-secondary m-0">{{ c.hero.intro | inline }}</p>
                 </div>
               </div>
             </div>
@@ -137,7 +126,7 @@
                      class="col col-12 col-lg-9 offset-lg-3 ps-lg-5 pt-5"
                      aria-labelledby="services-heading">
               <h2 id="services-heading" class="mb-4 mt-5">Services</h2>
-              <div class="row row-cols-1 row-cols-xl-3 row-cols-md-2 g-3">
+              <div class="row row-cols-1 row-cols-xl-3 g-3">
                 {% for s in c.services %}
                 {{ m.service_card(s) }}
                 {% endfor %}
@@ -150,6 +139,13 @@
                      aria-labelledby="work-heading">
               <h2 id="work-heading" class="mb-4 mt-5">Work</h2>
 
+              <h3 class="fs-4 my-3">Key Approach</h3>
+              <div class="row row-cols-1 row-cols-md-3 g-3 mb-5">
+                {% for p in c.work.approach.points %}
+                {{ m.approach_card(p) }}
+                {% endfor %}
+              </div>
+
               <h3 class="fs-4 mb-3">Demos</h3>
               <div class="row row-cols-1 row-cols-xl-3 row-cols-md-2 g-3 mb-5">
                 {% for d in c.work.demos %}
@@ -159,9 +155,9 @@
 
               {% set video = c.work.video %}
               <h3 class="fs-4 mb-3">{{ video.title }}</h3>
-              <div class="card mb-5 p-3">
+              <div class="card mb-5 p-0">
                 {#- No poster until the file exists, so the page doesn't request a missing image. #}
-                <video class="rounded-3 w-100"
+                <video class="w-100"
                        controls
                        preload="none"
                        {% if video.poster %}poster="{{ url_for('static', filename=video.poster) }}"{% endif %}
@@ -171,26 +167,6 @@
                   <track kind="captions" src="{{ url_for('static', filename=video.captions) }}" srclang="en" label="English" default>
                   {% endif %}
                 </video>
-              </div>
-
-              <h3 class="fs-4 mb-3">Case studies</h3>
-              <div class="row row-cols-1 row-cols-md-2 g-3">
-                {% for cs in c.work.case_studies %}
-                {{ m.case_study_card(cs) }}
-                {% endfor %}
-              </div>
-            </section>
-          </div>
-          <div class="row">
-            <section id="approach"
-                     class="col col-12 col-lg-9 offset-lg-3 ps-lg-5 pt-5"
-                     aria-labelledby="approach-heading">
-              <h2 id="approach-heading" class="mb-4 mt-5">How I work</h2>
-              <p class="fs-4 fw-semibold">{{ c.approach.tagline }}</p>
-              <div class="row row-cols-1 row-cols-md-3 g-3">
-                {% for p in c.approach.points %}
-                {{ m.approach_card(p) }}
-                {% endfor %}
               </div>
             </section>
           </div>

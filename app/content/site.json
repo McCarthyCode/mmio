@@ -2,10 +2,10 @@
   "meta": {
     "site_url": "https://mattmccarthy.io",
     "title": "Matt McCarthy | Claude Code, Expo Release & Django Deploy Services",
-    "description": "Matt McCarthy sets up Claude Code for repos and teams, builds Expo release pipelines to the App Store and Google Play, and deploys and fixes Django apps. Full-stack engineer, 7+ years.",
+    "description": "Matt McCarthy sets up Claude Code for repos and teams, builds Expo release pipelines to the App Store and Google Play, and deploys and fixes Django apps. Full-stack engineer, {years}+ years.",
     "og_description": "AI coding agents, mobile release pipelines and Django deploys that just work. Claude Code setup, Expo App Store + Google Play pipelines, and Django deploy & fix.",
     "og_image": "headshot.jpg",
-    "llms_summary": "Matt McCarthy is a full-stack software engineer based in Chicago, IL. He sets up Claude Code for repos and teams, builds Expo release pipelines to the App Store and Google Play, and deploys and fixes Django apps. 7+ years building web applications in regulated healthcare and commercial environments.",
+    "llms_summary": "Matt McCarthy is a full-stack software engineer based in Chicago, IL. He sets up Claude Code for repos and teams, builds Expo release pipelines to the App Store and Google Play, and deploys and fixes Django apps. {years}+ years building web applications in regulated healthcare and commercial environments.",
     "llms_approach": "AI agents do the typing; he does the review. Work is delivered as small, tested pull requests with a plain-English description and a runbook, behind guardrails (hooks and permissions) that keep agents inside safe limits."
   },
   "profile": {
@@ -131,7 +131,7 @@
     ]
   },
   "about": {
-    "summary": "**Full-stack software engineer** in Chicago with 7+ years building web applications in regulated **healthcare and commercial** environments, using **Angular, TypeScript and Python/Django** on **Docker, GCP and Kubernetes**.",
+    "summary": "**Full-stack software engineer** in Chicago with {years}+ years building web applications in regulated **healthcare and commercial** environments, using **Angular, TypeScript and Python/Django** on **Docker, GCP and Kubernetes**.",
     "resume_href": "#TODO-resume-pdf",
     "email_label": "Other inquiries:"
   },

@@ -1,5 +1,6 @@
 import json
 import re
+from datetime import date
 from pathlib import Path
 
 import yaml
@@ -22,11 +23,35 @@ app.wsgi_app = ProxyFix(
 )
 
 
+def years_of_experience(content, today=None):
+    """Full years since the earliest experience start year, never overstated.
+
+    Only the start year is stored, so assume the latest possible start
+    (December). The count goes up each December. The site is frozen at build
+    time, so it updates on the first deploy after that.
+    """
+    today = today or date.today()
+    start = min(job['start'] for job in content['experience'])
+    return today.year - start - (0 if today.month == 12 else 1)
+
+
+def _fill(value, fields):
+    if isinstance(value, str):
+        return value.replace('{years}', fields['years'])
+    if isinstance(value, list):
+        return [_fill(v, fields) for v in value]
+    if isinstance(value, dict):
+        return {k: _fill(v, fields) for k, v in value.items()}
+    return value
+
+
 def load_content():
     # Read on every render so edits show up on reload in development. The
     # production site is frozen once at build time, so this costs nothing there.
     with CONTENT_PATH.open(encoding='utf-8') as f:
-        return json.load(f)
+        content = json.load(f)
+    # Strings may use {years}; see docs/runbooks/45.md.
+    return _fill(content, {'years': str(years_of_experience(content))})
 
 
 def sitemap_entries(content):

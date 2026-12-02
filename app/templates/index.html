@@ -48,6 +48,9 @@
           defer></script>
   <script src="{{ url_for('static', filename='tooltip.js') }}"
           defer></script>
+  {% if live_reload_src %}
+  <script src="{{ live_reload_src }}" defer></script>
+  {% endif %}
 </head>
 
 <body>

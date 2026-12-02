@@ -1,5 +1,3 @@
-import os
-
 import yaml
 from flask import Flask, render_template, jsonify, Response
 from werkzeug.middleware.proxy_fix import ProxyFix
@@ -23,11 +21,6 @@ app.wsgi_app = ProxyFix(
     x_port=1,
     x_prefix=1
 )
-
-# Local development only; see devreload.py.
-if os.environ.get('LIVE_RELOAD') == '1':
-    import devreload
-    devreload.init(app)
 
 @app.route('/')
 def index():

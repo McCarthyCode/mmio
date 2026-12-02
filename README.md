@@ -60,11 +60,11 @@ This repository uses a dual license. See [LICENSE.md](LICENSE.md) for full terms
 
 ### Content & Assets — All Rights Reserved
 
+- `app/content/site.json`
 - `app/static/favicon.ico`
 - `app/static/headshot.jpg`
 - `app/static/triangles_dark.svg`
 - `app/static/triangles_light.svg`
-- `app/templates/index.html`
 
 Copyright © 2026 Matt McCarthy. All rights reserved.
 

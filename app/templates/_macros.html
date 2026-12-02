@@ -1,7 +1,7 @@
 {#- Reusable markup for repeated content. Content comes from content/site.json. -#}
 
 {% macro dates(item, sep) -%}
-  {{ item.start }}{{ sep }}{{ item.end if item.end else 'present' }}
+  {{ item.start.year }}{{ sep }}{{ item.end.year if item.end else 'present' }}
 {%- endmacro %}
 
 {% macro icon_heading(title, icon, level=3) -%}

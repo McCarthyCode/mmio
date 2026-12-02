@@ -145,7 +145,7 @@
   ],
   "experience": [
     {
-      "start": 2026,
+      "start": { "year": 2026, "month": null },
       "end": null,
       "company": "Slay Development LLC",
       "company_note": null,
@@ -160,8 +160,8 @@
       ]
     },
     {
-      "start": 2025,
-      "end": 2026,
+      "start": { "year": 2025, "month": null },
+      "end": { "year": 2026, "month": null },
       "company": "Professional Development",
       "company_note": null,
       "role": "Web Application Developer",
@@ -171,8 +171,8 @@
       ]
     },
     {
-      "start": 2022,
-      "end": 2025,
+      "start": { "year": 2022, "month": null },
+      "end": { "year": 2025, "month": null },
       "company": "Zimmer Biomet",
       "company_note": "(acquired Medstrat)",
       "role": "Software Engineer",
@@ -185,9 +185,8 @@
       ]
     },
     {
-      "start": 2018,
-      "start_month": 3,
-      "end": 2022,
+      "start": { "year": 2018, "month": 3 },
+      "end": { "year": 2022, "month": null },
       "company": "McCarthy Code",
       "company_note": "(Independent Consulting Practice)",
       "role": "Full-stack Web Developer",

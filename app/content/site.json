@@ -110,19 +110,10 @@
     },
     "case_studies": [
       {
-        "title": "Client platform: Django REST + Angular",
+        "title": "Django REST + Angular",
+        "client": null,
         "stack": "Python/Django REST, PostgreSQL, Angular, Gunicorn, Nginx",
         "body": "Sole developer for a client's web platform, from the Django REST API and PostgreSQL schema to the Angular front end and a Gunicorn + Nginx production deploy."
-      },
-      {
-        "title": "School Shop LA",
-        "stack": "DigitalOcean App Platform, GitHub, Claude Code",
-        "body": "Deploys on every push to DigitalOcean App Platform. AI agents write the pull requests under their own bot identity; a human reviews and merges each one."
-      },
-      {
-        "title": "Leather 64TEN",
-        "stack": "Angular 19, Strapi 5, Docker, Kubernetes",
-        "body": "An Angular 19 storefront on a Strapi 5 headless CMS, containerized with Docker and shipped with Kubernetes manifests."
       },
       {
         "title": "Medstrat / Zimmer Biomet: regulated, at scale",

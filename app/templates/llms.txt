@@ -17,7 +17,7 @@ Each service is booked through Fiverr.
 - [{{ d.repo }}]({{ site_url }}/#work): {{ d.blurb | plain }}
 {% endfor -%}
 {% for cs in c.work.case_studies -%}
-- [{{ cs.title }}]({{ site_url }}/#work): {{ cs.body | plain }} ({{ cs.stack }})
+- [{% if cs.client is defined %}{{ cs.client or 'Client platform' }}: {% endif %}{{ cs.title }}]({{ site_url }}/#work): {{ cs.body | plain }} ({{ cs.stack }})
 {% endfor %}
 ## Sections
 

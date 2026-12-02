@@ -7,6 +7,9 @@ SITE_URL = 'https://mattmccarthy.io'
 
 SITEMAP_ENTRIES = [
     {'loc': f'{SITE_URL}/'},
+    {'loc': f'{SITE_URL}/#services'},
+    {'loc': f'{SITE_URL}/#work'},
+    {'loc': f'{SITE_URL}/#approach'},
     {'loc': f'{SITE_URL}/#about'},
     {'loc': f'{SITE_URL}/#skills'},
     {'loc': f'{SITE_URL}/#experience'},

@@ -1,13 +1,27 @@
 # Matt McCarthy
 
-> Portfolio and resume of Matt McCarthy, a full-stack software engineer based in Chicago, IL with 8+ years of experience building enterprise web applications in regulated healthcare and commercial environments.
+> Matt McCarthy is a full-stack software engineer based in Chicago, IL. He sets up Claude Code for repos and teams, builds Expo release pipelines to the App Store and Google Play, and deploys and fixes Django apps. 7+ years building web applications in regulated healthcare and commercial environments.
 
-Full-stack Software Engineer proficient in Angular, TypeScript, and Python/Django, with hands-on experience in cloud-native infrastructure (Docker, GCP, Kubernetes). Designed and delivered HIPAA and FDA 21 CFR Part 11-compliant systems supporting 10,000+ daily users across mission-critical healthcare platforms.
+AI agents do the typing; he does the review. Work is delivered as small, tested pull requests with a plain-English description and a runbook, behind guardrails (hooks and permissions) that keep agents inside safe limits.
+
+## Services
+
+Each service is booked through Fiverr, starting at $100.
+
+- [Claude Code setup]({{ site_url }}/#services): CLAUDE.md for your codebase, permissions and guardrail hooks, agent commits and PRs under their own bot identity, project slash commands and skills
+- [Expo release pipeline]({{ site_url }}/#services): EAS Build and Submit for iOS and Android, GitHub Actions workflows for dev, staging and production, release runbook
+- [Django deploy & fix]({{ site_url }}/#services): production settings, Gunicorn + Nginx or DigitalOcean App Platform, PostgreSQL and migrations, fixes for failing deploys and production bugs
+
+## Work
+
+- [Demos]({{ site_url }}/#work): claude-code-starter, expo-release-pipeline and django-deploy-template example repos, plus a video walkthrough
+- [Case studies]({{ site_url }}/#work): a client Django REST + Angular platform (sole developer), School Shop LA (deploy on push, AI-authored PRs under a bot identity), Leather 64TEN (Angular 19 + Strapi 5, Docker, Kubernetes), and Medstrat / Zimmer Biomet (HIPAA / FDA 21 CFR Part 11, 15+ Python daemons, 2+ PB)
 
 ## Profile
 
-- [About]({{ site_url }}/#about): Professional summary and background
-- [Skills]({{ site_url }}/#skills): Core competencies across frontend, backend, databases & cloud, DevOps, testing, and AI & agents
+- [How I work]({{ site_url }}/#approach): Guardrails, tests and readable pull requests
+- [About]({{ site_url }}/#about): Professional summary
+- [Skills]({{ site_url }}/#skills): Core competencies across frontend, backend, databases & cloud, DevOps, testing, and compliance
 - [Experience]({{ site_url }}/#experience): Professional experience, 2018-present
 
 ## Contact

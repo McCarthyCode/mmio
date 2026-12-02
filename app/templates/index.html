@@ -10,8 +10,19 @@
   <meta http-equiv="Content-Security-Policy"
         content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com; connect-src 'self' https://cdn.jsdelivr.net https://cloudflareinsights.com; object-src 'none';">
   <meta name="description"
-        content="Portfolio of Matt McCarthy, a full-stack developer based in Chicago, IL with 8+ years of experience in healthcare and commercial web applications.">
-  <title>Matt McCarthy | Full-stack Developer</title>
+        content="Matt McCarthy sets up Claude Code for repos and teams, builds Expo release pipelines to the App Store and Google Play, and deploys and fixes Django apps. Full-stack engineer, 7+ years.">
+  <title>Matt McCarthy | Claude Code, Expo Release &amp; Django Deploy Services</title>
+
+  <!-- Open Graph / social previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mattmccarthy.io/">
+  <meta property="og:site_name" content="Matt McCarthy">
+  <meta property="og:title" content="Matt McCarthy | Claude Code, Expo Release &amp; Django Deploy Services">
+  <meta property="og:description"
+        content="AI coding agents, mobile release pipelines and Django deploys that just work. Claude Code setup, Expo App Store + Google Play pipelines, and Django deploy &amp; fix.">
+  <meta property="og:image" content="https://mattmccarthy.io/static/headshot.jpg">
+  <meta property="og:image:alt" content="Profile photo of Matt McCarthy">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.ico') }}">
 
   <!-- Stylesheet: custom -->
@@ -58,7 +69,7 @@
                aria-label="Profile section">
         <div class="container mb-5">
           <div class="row">
-            <div id="about">
+            <div id="intro">
               <div id="title" class="col col-lg-3 d-lg-flex flex-column justify-content-between py-5 text-center">
                 <div class="mb-lg-5 mt-5 mt-lg-0">
                   <h1>Matt McCarthy</h1>
@@ -76,14 +87,17 @@
                     <ul id="nav-sections"
                         class="card flex-lg-column flex-row fw-bold nav nav-pills px-3 py-2 rounded-4"
                         aria-label="Section headers">
+                      <li class="nav-item" aria-label="Services">
+                        <a class="nav-link rounded-4" href="#services">Services</a>
+                      </li>
+                      <li class="nav-item" aria-label="Work">
+                        <a class="nav-link rounded-4" href="#work">Work</a>
+                      </li>
+                      <li class="nav-item" aria-label="How I work">
+                        <a class="nav-link rounded-4" href="#approach">Approach</a>
+                      </li>
                       <li class="nav-item" aria-label="About">
                         <a class="nav-link rounded-4" href="#about">About</a>
-                      </li>
-                      <li class="nav-item" aria-label="Skills">
-                        <a class="nav-link rounded-4" href="#skills">Skills</a>
-                      </li>
-                      <li class="nav-item" aria-label="Experience">
-                        <a class="nav-link rounded-4" href="#experience">Experience</a>
                       </li>
                     </ul>
                   </nav>
@@ -112,39 +126,321 @@
                       <i class="bi bi-github fs-4"></i>
                     </a>
                   </li>
-                  <li class="card nav-item rounded-4">
-                    <a href="mailto:matt@mattmccarthy.io"
-                       class="nav-link rounded-4"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="Email: matt@mattmccarthy.io"
-                       data-bs-toggle="tooltip"
-                       data-bs-title="Email: matt@mattmccarthy.io">
-                      <i class="bi bi-envelope-at fs-4"></i>
-                    </a>
-                  </li>
                 </ul>
               </div>
-              <div class="col col-12 col-lg-9 mt-lg-5 offset-lg-3 ps-lg-5">
-                <h2 class="mb-4">Professional Summary</h2>
-                <div class="card pt-3 px-3 text-body-secondary">
-                  <p>
-                    <strong class="text-body">Full-stack Software Engineer</strong> with 8+ years of experience building enterprise web applications in regulated <strong class="text-body">healthcare and commercial</strong> environments.
+              <div id="hero" class="col col-12 col-lg-9 mt-lg-5 offset-lg-3 ps-lg-5">
+                <h2 class="fs-1 mb-4">I set up AI coding agents, mobile release pipelines and Django deploys that just work.</h2>
+                <div class="card p-3">
+                  <p class="text-body-secondary">
+                    Fixed-scope jobs for founders and small teams, each delivered as a <strong class="text-body">tested, readable pull request</strong> with a runbook you can keep.
                   </p>
-                  <p>
-                    Now building and shipping production software with <strong class="text-body">AI coding agents</strong> every day, as founding engineer at ParkBuds, a mobile app live on iOS and Android built by two humans and a team of AI agents.
-                  </p>
-                  <p>
-                    Proficient in <strong class="text-body">Angular, TypeScript, and Python/Django</strong>, with hands-on experience in cloud-native infrastructure using <strong class="text-body">Docker, GCP, and Kubernetes</strong>.
-                  </p>
-                  <p>
-                    Designed and delivered <strong class="text-body">HIPAA and FDA 21 CFR Part 11</strong>-compliant systems supporting <strong class="text-body">10,000+ daily users</strong> across mission-critical healthcare platforms.
-                  </p>
+                  <p id="hero-gigs-label" class="fw-bold mb-2">View my gigs on Fiverr:</p>
+                  {# TODO: replace each #TODO-fiverr-* href with the live gig URL. #}
+                  <ul class="d-flex flex-column flex-sm-row flex-wrap gap-2 list-unstyled mb-0" aria-labelledby="hero-gigs-label">
+                    <li>
+                      <a class="btn btn-primary fw-bold rounded-4 w-100"
+                         href="#TODO-fiverr-claude-code"
+                         target="_blank"
+                         rel="noopener noreferrer">
+                        <i class="bi bi-robot me-1" aria-hidden="true"></i>
+                        Claude Code setup<span class="visually-hidden"> on Fiverr</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="btn btn-primary fw-bold rounded-4 w-100"
+                         href="#TODO-fiverr-expo-pipeline"
+                         target="_blank"
+                         rel="noopener noreferrer">
+                        <i class="bi bi-phone me-1" aria-hidden="true"></i>
+                        Expo release pipeline<span class="visually-hidden"> on Fiverr</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="btn btn-primary fw-bold rounded-4 w-100"
+                         href="#TODO-fiverr-django"
+                         target="_blank"
+                         rel="noopener noreferrer">
+                        <i class="bi bi-server me-1" aria-hidden="true"></i>
+                        Django deploy &amp; fix<span class="visually-hidden"> on Fiverr</span>
+                      </a>
+                    </li>
+                  </ul>
                 </div>
               </div>
             </div>
           </div>
           <div class="row">
+            <section id="services"
+                     class="col col-12 col-lg-9 offset-lg-3 ps-lg-5 pt-5"
+                     aria-labelledby="services-heading">
+              <h2 id="services-heading" class="mb-4 mt-5">Services</h2>
+              <div class="row row-cols-1 row-cols-xl-3 row-cols-md-2 g-3">
+                <div class="col">
+                  <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                      <div class="align-items-baseline d-flex gap-2 justify-content-between mb-2">
+                        <h3 class="fs-5">Claude Code setup</h3>
+                        <i class="bi bi-robot fs-4" aria-hidden="true"></i>
+                      </div>
+                      <p class="fw-semibold">Your repo, ready for AI coding agents to do real work without going off the rails.</p>
+                      <ul class="d-flex flex-column gap-1 ps-3 small text-secondary-emphasis">
+                        <li>A <code>CLAUDE.md</code> written for your codebase and conventions</li>
+                        <li>Permissions and hooks that block risky commands before they run</li>
+                        <li>Agent commits and PRs under their own bot identity, kept apart from yours</li>
+                        <li>Project slash commands and skills for your common tasks</li>
+                        <li>A short walkthrough so your team can maintain it</li>
+                      </ul>
+                      <p class="fw-bold mb-2 mt-auto">Starting at $100</p>
+                      <a class="btn btn-primary fw-bold rounded-4"
+                         href="#TODO-fiverr-claude-code"
+                         target="_blank"
+                         rel="noopener noreferrer">
+                        View on Fiverr<span class="visually-hidden">: Claude Code setup</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                      <div class="align-items-baseline d-flex gap-2 justify-content-between mb-2">
+                        <h3 class="fs-5">Expo release pipeline</h3>
+                        <i class="bi bi-phone fs-4" aria-hidden="true"></i>
+                      </div>
+                      <p class="fw-semibold">Merge to main and your app builds and ships to the App Store and Google Play, with no laptop involved.</p>
+                      <ul class="d-flex flex-column gap-1 ps-3 small text-secondary-emphasis">
+                        <li>EAS Build and EAS Submit configured for iOS and Android</li>
+                        <li>GitHub Actions workflows for dev, staging and production</li>
+                        <li>Signing credentials and store listings wired up</li>
+                        <li>A release runbook your team can follow</li>
+                      </ul>
+                      <p class="fw-bold mb-2 mt-auto">Starting at $100</p>
+                      <a class="btn btn-primary fw-bold rounded-4"
+                         href="#TODO-fiverr-expo-pipeline"
+                         target="_blank"
+                         rel="noopener noreferrer">
+                        View on Fiverr<span class="visually-hidden">: Expo release pipeline</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                      <div class="align-items-baseline d-flex gap-2 justify-content-between mb-2">
+                        <h3 class="fs-5">Django deploy &amp; fix</h3>
+                        <i class="bi bi-server fs-4" aria-hidden="true"></i>
+                      </div>
+                      <p class="fw-semibold">Your Django app live, stable and deploying on every push.</p>
+                      <ul class="d-flex flex-column gap-1 ps-3 small text-secondary-emphasis">
+                        <li>Production settings: environment variables, static files, security headers</li>
+                        <li>Gunicorn behind Nginx, or a managed platform such as DigitalOcean App Platform</li>
+                        <li>PostgreSQL set up with migrations that run cleanly</li>
+                        <li>The failing deploy or production bug found and fixed</li>
+                        <li>A deployment runbook</li>
+                      </ul>
+                      <p class="fw-bold mb-2 mt-auto">Starting at $100</p>
+                      <a class="btn btn-primary fw-bold rounded-4"
+                         href="#TODO-fiverr-django"
+                         target="_blank"
+                         rel="noopener noreferrer">
+                        View on Fiverr<span class="visually-hidden">: Django deploy and fix</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="row">
+            <section id="work"
+                     class="col col-12 col-lg-9 offset-lg-3 ps-lg-5 pt-5"
+                     aria-labelledby="work-heading">
+              <h2 id="work-heading" class="mb-4 mt-5">Work</h2>
+
+              <h3 class="fs-4 mb-3">Demos</h3>
+              {# TODO: replace each #TODO-repo-* href with the public repo URL, and each
+                 screenshot placeholder with an <img> in app/static/ (with alt text). #}
+              <div class="row row-cols-1 row-cols-xl-3 row-cols-md-2 g-3 mb-5">
+                <div class="col">
+                  <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                      <div class="bg-body-tertiary mb-3 ratio ratio-16x9 rounded-3" aria-hidden="true">
+                        {# TODO-screenshot-claude-code-starter #}
+                        <div class="align-items-center d-flex justify-content-center text-body-secondary">
+                          <i class="bi bi-image fs-1"></i>
+                        </div>
+                      </div>
+                      <h4 class="fs-5"><code>claude-code-starter</code></h4>
+                      <p class="small text-secondary-emphasis">A drop-in Claude Code setup: <code>CLAUDE.md</code>, permissions and guardrail hooks. Clone it, run one command and your agent is working inside safe limits.</p>
+                      <a class="link-body-emphasis mt-auto"
+                         href="#TODO-repo-claude-code-starter"
+                         target="_blank"
+                         rel="noopener noreferrer">
+                        <i class="bi bi-github me-1" aria-hidden="true"></i>View repo<span class="visually-hidden">: claude-code-starter on GitHub</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                      <div class="bg-body-tertiary mb-3 ratio ratio-16x9 rounded-3" aria-hidden="true">
+                        {# TODO-screenshot-expo-release-pipeline #}
+                        <div class="align-items-center d-flex justify-content-center text-body-secondary">
+                          <i class="bi bi-image fs-1"></i>
+                        </div>
+                      </div>
+                      <h4 class="fs-5"><code>expo-release-pipeline</code></h4>
+                      <p class="small text-secondary-emphasis">An Expo app that builds and submits to both stores from GitHub Actions. A merge to main produces store-ready iOS and Android builds.</p>
+                      <a class="link-body-emphasis mt-auto"
+                         href="#TODO-repo-expo-release-pipeline"
+                         target="_blank"
+                         rel="noopener noreferrer">
+                        <i class="bi bi-github me-1" aria-hidden="true"></i>View repo<span class="visually-hidden">: expo-release-pipeline on GitHub</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                      <div class="bg-body-tertiary mb-3 ratio ratio-16x9 rounded-3" aria-hidden="true">
+                        {# TODO-screenshot-django-deploy-template #}
+                        <div class="align-items-center d-flex justify-content-center text-body-secondary">
+                          <i class="bi bi-image fs-1"></i>
+                        </div>
+                      </div>
+                      <h4 class="fs-5"><code>django-deploy-template</code></h4>
+                      <p class="small text-secondary-emphasis">A Django project with production settings, PostgreSQL and static files done right. Push to main and it deploys.</p>
+                      <a class="link-body-emphasis mt-auto"
+                         href="#TODO-repo-django-deploy-template"
+                         target="_blank"
+                         rel="noopener noreferrer">
+                        <i class="bi bi-github me-1" aria-hidden="true"></i>View repo<span class="visually-hidden">: django-deploy-template on GitHub</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <h3 class="fs-4 mb-3">Video walkthrough</h3>
+              <div class="card mb-5 p-3">
+                {# TODO: add app/static/demo.mp4 and app/static/demo-poster.jpg, then add a
+                   poster attribute for demo-poster.jpg below and, ideally, a
+                   <track kind="captions"> file. The poster is left off until the file
+                   exists so the page doesn't request a missing image. #}
+                <video class="rounded-3 w-100"
+                       controls
+                       preload="none"
+                       aria-label="Video walkthrough">
+                  <source src="{{ url_for('static', filename='demo.mp4') }}" type="video/mp4">
+                </video>
+              </div>
+
+              <h3 class="fs-4 mb-3">Case studies</h3>
+              <div class="row row-cols-1 row-cols-md-2 g-3">
+                <div class="col">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h4 class="fs-5">Client platform: Django REST + Angular</h4>
+                      <p class="small text-secondary-emphasis mb-2">Python/Django REST, PostgreSQL, Angular, Gunicorn, Nginx</p>
+                      <p class="mb-0">Sole developer for a client's web platform, from the Django REST API and PostgreSQL schema to the Angular front end and a Gunicorn + Nginx production deploy.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h4 class="fs-5">School Shop LA</h4>
+                      <p class="small text-secondary-emphasis mb-2">DigitalOcean App Platform, GitHub, Claude Code</p>
+                      <p class="mb-0">Deploys on every push to DigitalOcean App Platform. AI agents write the pull requests under their own bot identity; a human reviews and merges each one.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h4 class="fs-5">Leather 64TEN</h4>
+                      <p class="small text-secondary-emphasis mb-2">Angular 19, Strapi 5, Docker, Kubernetes</p>
+                      <p class="mb-0">An Angular 19 storefront on a Strapi 5 headless CMS, containerized with Docker and shipped with Kubernetes manifests.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h4 class="fs-5">Medstrat / Zimmer Biomet: regulated, at scale</h4>
+                      <p class="small text-secondary-emphasis mb-2">Python, DICOM, HIPAA, FDA 21 CFR Part 11</p>
+                      <p class="mb-0">Refactored 15+ Python daemons in the imaging pipelines of a HIPAA and FDA Part 11 regulated platform managing 2+ petabytes of protected health information.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="row">
+            <section id="approach"
+                     class="col col-12 col-lg-9 offset-lg-3 ps-lg-5 pt-5"
+                     aria-labelledby="approach-heading">
+              <h2 id="approach-heading" class="mb-4 mt-5">How I work</h2>
+              <p class="fs-4 fw-semibold">AI agents do the typing; I do the review.</p>
+              <div class="row row-cols-1 row-cols-md-3 g-3">
+                <div class="col">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <div class="align-items-baseline d-flex gap-2 justify-content-between mb-2">
+                        <h3 class="fs-5">Guardrails</h3>
+                        <i class="bi bi-shield-check fs-4" aria-hidden="true"></i>
+                      </div>
+                      <p class="mb-0 text-secondary-emphasis">Hooks and permissions stop agents before risky commands, and every agent commit is labeled as the agent's.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <div class="align-items-baseline d-flex gap-2 justify-content-between mb-2">
+                        <h3 class="fs-5">Tests</h3>
+                        <i class="bi bi-list-check fs-4" aria-hidden="true"></i>
+                      </div>
+                      <p class="mb-0 text-secondary-emphasis">Changes ship with tests or a check you can rerun, so "it works" is something you can verify.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <div class="align-items-baseline d-flex gap-2 justify-content-between mb-2">
+                        <h3 class="fs-5">Readable PRs</h3>
+                        <i class="bi bi-git fs-4" aria-hidden="true"></i>
+                      </div>
+                      <p class="mb-0 text-secondary-emphasis">Small pull requests with a plain-English description and a runbook. You approve every merge.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div id="about" class="row">
+            <div class="col col-12 col-lg-9 offset-lg-3 ps-lg-5 pt-5">
+              <h2 class="mb-4 mt-5">About</h2>
+              <div class="card pt-3 px-3 text-body-secondary">
+                <p>
+                  <strong class="text-body">Full-stack software engineer</strong> in Chicago with 7+ years building web applications in regulated <strong class="text-body">healthcare and commercial</strong> environments, using <strong class="text-body">Angular, TypeScript and Python/Django</strong> on <strong class="text-body">Docker, GCP and Kubernetes</strong>.
+                </p>
+                <p>
+                  {# TODO: add the resume PDF to app/static/ and point this link at it. #}
+                  <a class="link-body-emphasis fw-bold"
+                     href="#TODO-resume-pdf"
+                     target="_blank"
+                     rel="noopener noreferrer"><i class="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i>Full resume (PDF)</a>
+                </p>
+                <p class="small">
+                  Other inquiries: <a class="link-body-emphasis" href="mailto:matt@mattmccarthy.io">matt@mattmccarthy.io</a>
+                </p>
+              </div>
+            </div>
             <div id="skills" class="col col-12 col-lg-9 offset-lg-3 ps-lg-5 pt-5">
               <h2 class="mb-4 mt-5">Core Competencies</h2>
               <div class="visually-hidden">

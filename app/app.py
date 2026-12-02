@@ -24,15 +24,17 @@ app.wsgi_app = ProxyFix(
 
 
 def years_of_experience(content, today=None):
-    """Full years since the earliest experience start year, never overstated.
+    """Full years since the earliest experience start, never overstated.
 
-    Only the start year is stored, so assume the latest possible start
-    (December). The count goes up each December. The site is frozen at build
-    time, so it updates on the first deploy after that.
+    A job may give `start_month` (1-12); without one, assume December, the
+    latest possible month. The count goes up when that month begins. The site
+    is frozen at build time, so the new number appears on the first deploy
+    after that.
     """
     today = today or date.today()
-    start = min(job['start'] for job in content['experience'])
-    return today.year - start - (0 if today.month == 12 else 1)
+    first = min(content['experience'], key=lambda job: (job['start'], job.get('start_month', 12)))
+    start_month = first.get('start_month', 12)
+    return today.year - first['start'] - (0 if today.month >= start_month else 1)
 
 
 def _fill(value, fields):

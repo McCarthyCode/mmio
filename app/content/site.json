@@ -186,6 +186,7 @@
     },
     {
       "start": 2018,
+      "start_month": 3,
       "end": 2022,
       "company": "McCarthy Code",
       "company_note": "(Independent Consulting Practice)",

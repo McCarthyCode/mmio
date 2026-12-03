@@ -47,6 +47,7 @@ jobs:
       - name: Work out the version and publish
         run: |
           set -euo pipefail
+          shopt -s inherit_errexit  # so a failed gh call inside $(...) fails the run
 
           # Latest release tag. Only strict vX.Y.Z (no leading zeros) counts;
           # other tags are ignored.

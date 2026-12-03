@@ -114,9 +114,9 @@ updates monthly. No workflow merges, pushes commits or comments; the release wor
 
 ### Releases
 
-`.github/workflows/release.yml` publishes a GitHub release for every push to `main`,
-so each deploy App Platform makes has a version. It reads the latest `vX.Y.Z` tag
-(other tags, such as `pr45-pre-rebase` or ones with leading zeros, are ignored) and bumps it:
+`.github/workflows/release.yml` publishes a GitHub release for every push to `main`, so
+each deploy App Platform makes has a version. It reads the latest `vX.Y.Z` tag (other
+tags, such as `pr45-pre-rebase` or ones with leading zeros, are ignored) and bumps it:
 
 - **patch** by default;
 - **minor** or **major** if a PR merged since the latest tag carries the label
@@ -129,13 +129,14 @@ the workflow's own token (`github-actions[bot]`); the job has `contents: write` 
 `pull-requests: read`, and nothing else.
 
 The workflow releases a commit only if it comes after the latest tag. A re-run on a
-commit that's already released, or an old run finishing late, does nothing. If the latest tag isn't on `main`'s history at all (a tag made by hand
-on another branch, or a tagged commit dropped by a force-push), the run fails with an
-error rather than skipping, so releases can't stop unnoticed. Runs share
-one concurrency group, so versions follow push order. GitHub keeps only one run waiting
-in that group, though: if several pushes land while a release is running, the middle
-ones are skipped. The next release's notes cover their changes, and its bump reads the
-labels of every PR merged since the latest tag, so a skipped PR's label still counts.
+commit that's already released, or an old run finishing late, does nothing. If the
+latest tag isn't on `main`'s history at all (a tag made by hand on another branch, or a
+tagged commit dropped by a force-push), the run fails with an error rather than
+skipping, so releases can't stop unnoticed. Runs share one concurrency group, so
+versions follow push order. GitHub keeps only one run waiting in that group, though: if
+several pushes land while a release is running, the middle ones are skipped. The next
+release's notes cover their changes, and its bump reads the labels of every PR merged
+since the latest tag, so a skipped PR's label still counts.
 
 To release by hand, or to pick the bump for a push that had no PR, run **Release**
 from the Actions tab and choose `patch`, `minor` or `major`. It releases the head of

@@ -109,7 +109,46 @@ Each check runs locally too: `python .github/scripts/check_csp.py`, and
 
 Every action is pinned to a commit SHA, and the downloaded tools (Nu Html Checker,
 actionlint) to a version and sha256. Dependabot (`.github/dependabot.yml`) proposes
-updates monthly. No workflow merges, pushes or comments.
+updates monthly. No workflow merges, pushes commits or comments; the release workflow
+(below) only creates tags and releases.
+
+### Releases
+
+`.github/workflows/release.yml` publishes a GitHub release for every push to `main`, so
+each deploy App Platform makes has a version. It reads the latest `vX.Y.Z` tag (other
+tags, such as `pr45-pre-rebase` or ones with leading zeros, are ignored) and bumps it:
+
+- **patch** if the PRs merged since the latest tag carry `release:patch`, or if the
+  push had no labelled PR behind it (a direct push);
+- **minor** or **major** if one of those PRs carries `release:minor` or
+  `release:major`. The highest label wins.
+
+Every PR to `main` needs exactly one of `release:patch`, `release:minor` or
+`release:major`. `.github/workflows/release-label.yml` checks this on each PR, and
+re-checks whenever a label is added or removed: it fails with no release label or with
+more than one. It reads the labels from the event payload, so it makes no API call and
+its token has no permissions. The check fails red, but it only blocks the merge if
+it's marked required in `main`'s ruleset (see "CI and CD settings"). Dependabot's PRs
+get `release:patch` from `.github/dependabot.yml`.
+
+It then runs `gh release create` on the pushed commit, with GitHub's generated notes
+since the previous tag, and marks the release as latest. The tag and release come from
+the workflow's own token (`github-actions[bot]`); the job has `contents: write` and
+`pull-requests: read`, and nothing else.
+
+The workflow releases a commit only if it comes after the latest tag. A re-run on a
+commit that's already released, or an old run finishing late, does nothing. If the
+latest tag isn't on `main`'s history at all (a tag made by hand on another branch, or a
+tagged commit dropped by a force-push), the run fails with an error rather than
+skipping, so releases can't stop unnoticed. Runs share one concurrency group, so
+versions follow push order. GitHub keeps only one run waiting in that group, though: if
+several pushes land while a release is running, the middle ones are skipped. The next
+release's notes cover their changes, and its bump reads the labels of every PR merged
+since the latest tag, so a skipped PR's label still counts.
+
+To release by hand, or to pick the bump for a push that had no PR, run **Release**
+from the Actions tab and choose `patch`, `minor` or `major`. It releases the head of
+`main` if that isn't released yet.
 
 ### CI and CD settings
 
@@ -120,8 +159,12 @@ These live in GitHub and Cloudflare, not in the repo:
   - `CLOUDFLARE_API_TOKEN`: a custom token with Account → Workers Scripts: Edit and
     Zone (`mattmccarthy.io`) → Workers Routes: Edit, and nothing else.
   - `CLOUDFLARE_ACCOUNT_ID`.
+- **Labels `release:patch`, `release:minor` and `release:major`** (Issues → Labels),
+  for the release workflow and the release-label check. Dependabot's config refers to
+  `release:patch`, so it must exist.
 - **Required status checks:** the "Protect default branch" ruleset can require the CI
-  jobs before merging. Without that, CI reports but doesn't block.
+  jobs, and the "Exactly one release label" check, before merging. Without that, they
+  report but don't block.
 
 ### History
 

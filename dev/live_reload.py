@@ -6,9 +6,11 @@ this wraps the real app in the dev container only. app/ and the production build
 
 The wrapper adds <script src="/__livereload.js"> to HTML responses. That script
 opens a Server-Sent Events stream at /__livereload, which sends a token built
-from this process's boot ID and the newest modification time under app/. The
-page reloads when the token changes:
-  - Template, content, CSS or JS edits change the modification time.
+from this process's boot ID and a hash of the path, modification time and size
+of every file under app/ that the repo's .gitignore rules don't exclude. The page
+reloads when the token changes:
+  - Editing, adding, deleting or renaming a template, content, CSS or JS file
+    changes the hash. Git-ignored files, such as editor swap files, don't.
   - A .py edit makes Flask's debug reloader restart the process. The stream
     drops, EventSource reconnects on its own, and the new boot ID differs.
 
@@ -63,7 +65,7 @@ def load_rules(gitignore, base):
         pattern = line.strip('/')
         if not line or line.startswith('#'):
             continue
-        if line[0] in '!\\' or '**' in line or ('/' in pattern and line[0] != '/'):
+        if line[0] == '!' or '\\' in line or '**' in line or ('/' in pattern and line[0] != '/'):
             if (gitignore, line) not in warned:
                 warned.add((gitignore, line))
                 log.warning('live reload ignores unsupported .gitignore line in %s: %s', gitignore, line)

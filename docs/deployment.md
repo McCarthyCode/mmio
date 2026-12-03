@@ -117,8 +117,8 @@ only on the events it cares about:
   is edited or retargeted. Dependabot's PRs are exempt: they only bump pins, and the
   skipped job reports as passing.
 
-Both fail red but are advisory: they only block the merge if they're marked required
-in `main`'s ruleset (see "CI and CD settings").
+Both are advisory, like the CI jobs: a failure shows red on the PR, and Matt may
+merge over it.
 
 Each check runs locally too: `python .github/scripts/check_csp.py`, and
 `python .github/scripts/check_site.py app/build` after a build.
@@ -179,8 +179,7 @@ These live in GitHub and Cloudflare, not in the repo:
   for the release workflow and the release-label check. Dependabot's config refers to
   `release:patch`, so it must exist.
 - **Required status checks:** the "Protect default branch" ruleset can require the CI
-  jobs, the "Exactly one release label" check and the "Runbook for this PR" check
-  before merging. Without that, they
+  jobs, and the "Exactly one release label" check, before merging. Without that, they
   report but don't block.
 
 ### History

@@ -7,7 +7,7 @@ Full-stack Software Engineer proficient in Angular, TypeScript, and Python/Djang
 ## Profile
 
 - [About]({{ site_url }}/#about): Professional summary and background
-- [Skills]({{ site_url }}/#skills): Core competencies across AI & agents, frontend, backend, databases & cloud, DevOps, testing, and compliance
+- [Skills]({{ site_url }}/#skills): Core competencies across AI & agents, frontend, backend, databases & cloud, DevOps, and testing
 - [Experience]({{ site_url }}/#experience): Professional experience, 2018-present
 
 ## Contact

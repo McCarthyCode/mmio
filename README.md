@@ -32,6 +32,12 @@ docker compose up
 
 The site will be available at [http://localhost:8080](http://localhost:8080).
 
+The page reloads itself in the browser whenever anything under `app/` changes:
+templates, CSS, JavaScript, content or Python. Python edits also restart the
+Flask debug server first. This comes from `dev/live_reload.py`, which Docker
+Compose wraps around the app in development only. The site code and the
+production build never use it.
+
 To run in the background:
 
 ```bash

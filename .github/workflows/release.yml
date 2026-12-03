@@ -1,0 +1,98 @@
+# Publishes a versioned GitHub release for every push to main.
+# See docs/deployment.md ("Releases").
+#
+# The version is the latest vX.Y.Z tag plus one patch. Label the PR
+# "release:minor" or "release:major" before merging to bump that part instead.
+# The release notes are GitHub's generated notes since the previous tag.
+#
+# The job writes only a tag and a release, with the workflow's own token. It
+# never pushes commits, merges or comments.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Part of the version to bump ("auto" reads the merged PR's labels)
+        type: choice
+        options: [auto, patch, minor, major]
+        default: auto
+
+permissions: {}
+
+# One release at a time, in push order, so two pushes never claim the same version.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Tag and publish a release
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write       # create the tag and the release
+      pull-requests: read   # read the merged PR's labels
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SHA: ${{ github.sha }}
+      BUMP_INPUT: ${{ inputs.bump || 'auto' }}
+    steps:
+      - name: Work out the version and publish
+        run: |
+          set -euo pipefail
+
+          # Latest release tag. Only strict vX.Y.Z counts; other tags are ignored.
+          latest=$(gh api --paginate "repos/$GH_REPO/git/matching-refs/tags/v" --jq '.[].ref' \
+            | sed 's#^refs/tags/##' | { grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' || true; } \
+            | sort -V | tail -n 1)
+
+          if [ -n "$latest" ]; then
+            # Release only commits that come after the latest tag. "identical"
+            # means this commit is already released (for example, a re-run).
+            status=$(gh api "repos/$GH_REPO/compare/$latest...$SHA" --jq .status)
+            if [ "$status" != "ahead" ]; then
+              echo "::notice::$SHA is $status relative to $latest; nothing to release."
+              exit 0
+            fi
+          fi
+
+          bump=$BUMP_INPUT
+          pr=""
+          if [ "$bump" = auto ]; then
+            bump=patch
+            pr=$(gh api "repos/$GH_REPO/commits/$SHA/pulls" \
+              --jq '[.[] | select(.merged_at != null)][0].number // empty')
+            if [ -n "$pr" ]; then
+              labels=$(gh api "repos/$GH_REPO/issues/$pr/labels" --jq '.[].name')
+              if grep -qx 'release:major' <<<"$labels"; then bump=major
+              elif grep -qx 'release:minor' <<<"$labels"; then bump=minor
+              fi
+            fi
+          fi
+
+          IFS=. read -r major minor patch <<<"${latest#v}"
+          major=${major:-0} minor=${minor:-0} patch=${patch:-0}
+          case $bump in
+            major) next="v$((major + 1)).0.0" ;;
+            minor) next="v$major.$((minor + 1)).0" ;;
+            patch) next="v$major.$minor.$((patch + 1))" ;;
+          esac
+
+          args=(--target "$SHA" --title "$next" --generate-notes --latest)
+          if [ -n "$latest" ]; then
+            args+=(--notes-start-tag "$latest")
+          fi
+          gh release create "$next" "${args[@]}"
+
+          {
+            echo "### Released $next"
+            echo
+            echo "- Commit: \`$SHA\`"
+            echo "- Previous: ${latest:-none}"
+            echo "- Bump: $bump${pr:+ (from PR #$pr)}"
+          } >> "$GITHUB_STEP_SUMMARY"

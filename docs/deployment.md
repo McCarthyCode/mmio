@@ -109,7 +109,33 @@ Each check runs locally too: `python .github/scripts/check_csp.py`, and
 
 Every action is pinned to a commit SHA, and the downloaded tools (Nu Html Checker,
 actionlint) to a version and sha256. Dependabot (`.github/dependabot.yml`) proposes
-updates monthly. No workflow merges, pushes or comments.
+updates monthly. No workflow merges, pushes commits or comments; the release workflow
+(below) only creates tags and releases.
+
+### Releases
+
+`.github/workflows/release.yml` publishes a GitHub release for every push to `main`,
+so each deploy App Platform makes has a version. It reads the latest `vX.Y.Z` tag
+(other tags, such as `pr45-pre-rebase`, are ignored) and bumps it:
+
+- **patch** by default;
+- **minor** or **major** if the merged PR carries the label `release:minor` or
+  `release:major`. Add the label before merging.
+
+It then runs `gh release create` on the pushed commit, with GitHub's generated notes
+since the previous tag, and marks the release as latest. The tag and release come from
+the workflow's own token (`github-actions[bot]`); the job has `contents: write` and
+`pull-requests: read`, and nothing else.
+
+The workflow releases a commit only if it comes after the latest tag. A re-run on a
+commit that's already released, or an old run finishing late, does nothing. Runs share
+one concurrency group, so versions follow push order. GitHub keeps only one run waiting
+in that group, though: if several pushes land while a release is running, the middle
+ones are skipped, and the next release's notes cover their changes.
+
+To release by hand, or to pick the bump for a push that had no PR, run **Release**
+from the Actions tab and choose `patch`, `minor` or `major`. It releases the head of
+`main` if that isn't released yet.
 
 ### CI and CD settings
 
@@ -120,6 +146,8 @@ These live in GitHub and Cloudflare, not in the repo:
   - `CLOUDFLARE_API_TOKEN`: a custom token with Account → Workers Scripts: Edit and
     Zone (`mattmccarthy.io`) → Workers Routes: Edit, and nothing else.
   - `CLOUDFLARE_ACCOUNT_ID`.
+- **Labels `release:minor` and `release:major`** (Issues → Labels), for the release
+  workflow. Without them every release is a patch.
 - **Required status checks:** the "Protect default branch" ruleset can require the CI
   jobs before merging. Without that, CI reports but doesn't block.
 

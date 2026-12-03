@@ -52,24 +52,30 @@
 {% macro demo_card(d) -%}
   <div class="col">
     <div class="card h-100">
-      <div class="card-body d-flex flex-column">
-        {% if d.screenshot %}
-        <img class="img-fluid mb-3 rounded-3"
-             src="{{ url_for('static', filename=d.screenshot) }}"
-             alt="{{ d.screenshot_alt }}"
-             loading="lazy">
-        {% else %}
-        <div class="bg-body-tertiary mb-3 ratio ratio-16x9 rounded-3" aria-hidden="true">
-          <div class="align-items-center d-flex justify-content-center text-body-secondary">
-            <i class="bi bi-image fs-1"></i>
+      {#- Like the service cards: one per row with the screenshot beside the text
+          at md and lg, stacked in three columns at xl. -#}
+      <div class="card-body d-flex flex-column flex-md-row flex-xl-column gap-3 gap-md-4 gap-xl-3">
+        <div class="col-12 col-md-5 col-xl-12">
+          {% if d.screenshot %}
+          <img class="img-fluid rounded-3"
+               src="{{ url_for('static', filename=d.screenshot) }}"
+               alt="{{ d.screenshot_alt }}"
+               loading="lazy">
+          {% else %}
+          <div class="bg-body-tertiary ratio ratio-16x9 rounded-3" aria-hidden="true">
+            <div class="align-items-center d-flex justify-content-center text-body-secondary">
+              <i class="bi bi-image fs-1"></i>
+            </div>
           </div>
+          {% endif %}
         </div>
-        {% endif %}
-        <h4 class="fs-5"><code>{{ d.repo }}</code></h4>
-        <p class="small text-secondary-emphasis">{{ d.blurb | inline }}</p>
-        {% call external_link(d.href, 'link-body-emphasis mt-auto') -%}
-          <i class="bi bi-github me-1" aria-hidden="true"></i>View repo<span class="visually-hidden">: {{ d.repo }} on GitHub</span>
-        {%- endcall %}
+        <div class="d-flex flex-column flex-grow-1">
+          <h4 class="fs-5"><code>{{ d.repo }}</code></h4>
+          <p class="small text-secondary-emphasis">{{ d.blurb | inline }}</p>
+          {% call external_link(d.href, 'link-body-emphasis mt-auto') -%}
+            <i class="bi bi-github me-1" aria-hidden="true"></i>View repo<span class="visually-hidden">: {{ d.repo }} on GitHub</span>
+          {%- endcall %}
+        </div>
       </div>
     </div>
   </div>

@@ -3,6 +3,8 @@
 #
 # The version is the latest vX.Y.Z tag plus one patch. Label the PR
 # "release:minor" or "release:major" before merging to bump that part instead.
+# The highest label across every PR merged since the latest tag wins, so a
+# label still counts when its own run was skipped.
 # The release notes are GitHub's generated notes since the previous tag.
 #
 # The job writes only a tag and a release, with the workflow's own token. It
@@ -15,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       bump:
-        description: Part of the version to bump ("auto" reads the merged PR's labels)
+        description: Part of the version to bump ("auto" reads the labels of the PRs merged since the latest tag)
         type: choice
         options: [auto, patch, minor, major]
         default: auto
@@ -35,7 +37,7 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: write       # create the tag and the release
-      pull-requests: read   # read the merged PR's labels
+      pull-requests: read   # read the merged PRs' labels
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -46,33 +48,57 @@ jobs:
         run: |
           set -euo pipefail
 
-          # Latest release tag. Only strict vX.Y.Z counts; other tags are ignored.
+          # Latest release tag. Only strict vX.Y.Z (no leading zeros) counts;
+          # other tags are ignored.
+          part='(0|[1-9][0-9]*)'
           latest=$(gh api --paginate "repos/$GH_REPO/git/matching-refs/tags/v" --jq '.[].ref' \
-            | sed 's#^refs/tags/##' | { grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' || true; } \
+            | sed 's#^refs/tags/##' | { grep -E "^v$part\.$part\.$part\$" || true; } \
             | sort -V | tail -n 1)
 
           if [ -n "$latest" ]; then
             # Release only commits that come after the latest tag. "identical"
-            # means this commit is already released (for example, a re-run).
+            # means this commit is already released (for example, a re-run), and
+            # "behind" means a newer commit already is (an old run finishing late).
+            # "diverged" means the latest tag isn't on main's history, which
+            # would block every release, so it fails the run.
             status=$(gh api "repos/$GH_REPO/compare/$latest...$SHA" --jq .status)
-            if [ "$status" != "ahead" ]; then
-              echo "::notice::$SHA is $status relative to $latest; nothing to release."
-              exit 0
-            fi
+            case $status in
+              ahead) ;;
+              identical|behind)
+                echo "::notice::$SHA is $status relative to $latest; nothing to release."
+                exit 0 ;;
+              *)
+                echo "::error::$SHA is $status relative to $latest. The latest vX.Y.Z tag isn't an ancestor of main; move or delete it, then re-run."
+                exit 1 ;;
+            esac
           fi
 
           bump=$BUMP_INPUT
-          pr=""
+          prs=""
           if [ "$bump" = auto ]; then
-            bump="patch"
-            pr=$(gh api "repos/$GH_REPO/commits/$SHA/pulls" \
-              --jq '[.[] | select(.merged_at != null)][0].number // empty')
-            if [ -n "$pr" ]; then
-              labels=$(gh api "repos/$GH_REPO/issues/$pr/labels" --jq '.[].name')
-              if grep -qx 'release:major' <<<"$labels"; then bump=major
-              elif grep -qx 'release:minor' <<<"$labels"; then bump=minor
-              fi
+            # Every commit since the latest tag, so a PR whose own run was
+            # skipped (see the concurrency note above) still counts.
+            if [ -n "$latest" ]; then
+              commits=$(gh api --paginate "repos/$GH_REPO/compare/$latest...$SHA?per_page=100" \
+                --jq '.commits[].sha')
+            else
+              commits=$SHA
             fi
+            # "<number> <labels>" for each merged PR those commits belong to.
+            merged=$(for c in $commits; do
+              gh api "repos/$GH_REPO/commits/$c/pulls" \
+                --jq '.[] | select(.merged_at != null and .base.ref == "main") | "\(.number) \([.labels[].name] | join(","))"'
+            done | sort -un)
+
+            bump=patch
+            while read -r number labels; do
+              [ -n "$number" ] || continue
+              prs="$prs #$number"
+              case ",$labels," in
+                *,release:major,*) bump=major ;;
+                *,release:minor,*) [ "$bump" = major ] || bump=minor ;;
+              esac
+            done <<<"$merged"
           fi
 
           IFS=. read -r major minor patch <<<"${latest#v}"
@@ -94,5 +120,5 @@ jobs:
             echo
             echo "- Commit: \`$SHA\`"
             echo "- Previous: ${latest:-none}"
-            echo "- Bump: $bump${pr:+ (from PR #$pr)}"
+            echo "- Bump: $bump${prs:+ (PRs:$prs)}"
           } >> "$GITHUB_STEP_SUMMARY"

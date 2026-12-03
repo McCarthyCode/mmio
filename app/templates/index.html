@@ -175,7 +175,9 @@
             <div class="col col-12 col-lg-9 offset-lg-3 ps-lg-5 pt-5">
               <h2 class="mb-4 mt-5">About</h2>
               <div class="card pt-3 px-3 text-body-secondary">
-                <p>{{ c.about.summary | inline }}</p>
+                {% for para in c.about.summary %}
+                <p>{{ para | inline }}</p>
+                {% endfor %}
                 <p>
                   {% call m.external_link(c.profile.resume.href, 'link-body-emphasis fw-bold') -%}
                     <i class="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i>Full resume (PDF)

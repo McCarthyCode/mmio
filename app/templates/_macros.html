@@ -116,8 +116,10 @@
   {%- if b is mapping -%}{{ b.sr if sr else b.text }}{%- else -%}{{ b }}{%- endif -%}
 {%- endmacro %}
 
+{#- A role is a string, a list of segments that each stay on one line, or null
+    when the company name already says it (an independent consultant). -#}
 {% macro experience_sr(job) -%}
-  <h3>{{ dates(job, ' to ') }}: {{ job.role }} at {{ job.company }}{% if job.company_note %} {{ job.company_note }}{% endif %} in {{ job.location.long }}</h3>
+  <h3>{{ dates(job, ' to ') }}: {% if job.role %}{{ job.role if job.role is string else job.role | join(' ') }} at {% endif %}{{ job.company }}{% if job.company_note %} {{ job.company_note }}{% endif %} in {{ job.location.long }}</h3>
   {% for b in job.bullets %}
   <p>{{ bullet_text(b, sr=True) }}</p>
   {% endfor %}
@@ -132,7 +134,9 @@
         {% if job.company_note %}<span class="text-nowrap">{{ job.company_note }}</span>{% endif %}
       </h3>
       <p>
-        <span class="text-nowrap">{{ job.role }}</span> &mdash;
+        {% if job.role %}
+        {% for part in ([job.role] if job.role is string else job.role) %}<span class="text-nowrap">{{ part }}</span> {% endfor %}&mdash;
+        {% endif %}
         <span class="text-nowrap">{{ job.location.short }}</span>
       </p>
       <ul class="d-flex flex-column gap-3 list-unstyled text-secondary-emphasis">

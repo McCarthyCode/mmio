@@ -27,7 +27,7 @@
     { "id": "about", "label": "About", "title": "About", "llms": "Professional summary" }
   ],
   "extra_anchors": [
-    { "id": "skills", "title": "Skills", "llms": "Core competencies across frontend, backend, databases & cloud, DevOps, testing, and compliance" },
+    { "id": "skills", "title": "Skills", "llms": "Core competencies across AI & agents, frontend, backend, databases & cloud, DevOps, testing, and compliance" },
     { "id": "experience", "title": "Experience", "llms": "Professional experience, 2018-present" }
   ],
   "hero": {
@@ -116,14 +116,18 @@
     }
   },
   "about": {
-    "summary": "**Full-stack software engineer** in Chicago with {years}+ years building web applications in regulated **healthcare and commercial** environments, using **Angular, TypeScript and Python/Django** on **Docker, GCP and Kubernetes**.",
+    "summary": [
+      "**Full-stack software engineer** in Chicago with {years}+ years building web applications in regulated **healthcare and commercial** environments, using **Angular, TypeScript and Python/Django** on **Docker, GCP and Kubernetes**.",
+      "Now building and shipping production software with **AI coding agents** every day, as founding engineer at ParkBuds, a mobile app live on iOS and Android built by two humans and a team of AI agents."
+    ],
     "email_label": "Other inquiries:"
   },
   "skills": [
-    { "group": "Frontend", "icon": "display", "items": ["Angular", "React", "TypeScript", "JavaScript (ES5+)", "RxJS", "HTML5", "CSS3", "Bootstrap"] },
-    { "group": "Backend", "icon": "hdd-rack", "items": ["Python", "Django", "Flask", "Node.js", "REST APIs", "GraphQL"] },
-    { "group": "Databases & Cloud", "icon": "database", "items": ["SQL", "PostgreSQL", "MariaDB", "GCP", "AWS", "Azure"] },
-    { "group": "DevOps & Tools", "icon": "tools", "items": ["Docker", "Kubernetes", "Git", "CI/CD", "Linux", "Microservices"] },
+    { "group": "AI & Agents", "icon": "robot", "items": ["Claude Code", "Cursor", "Copilot", "Paperclip", "Herdr", "n8n", "Ollama", "LiteLLM"] },
+    { "group": "Frontend", "icon": "display", "items": ["Angular", "React", "TypeScript", "JavaScript (ES5+)", "RxJS", "HTML5", "CSS3", "Bootstrap", "React Native", "Expo"] },
+    { "group": "Backend", "icon": "hdd-rack", "items": ["Python", "Django", "Flask", "Node.js", "REST APIs", "GraphQL", "Supabase", "Strapi"] },
+    { "group": "Databases & Cloud", "icon": "database", "items": ["SQL", "PostgreSQL", "MariaDB", "GCP", "AWS", "Azure", "DigitalOcean"] },
+    { "group": "DevOps & Tools", "icon": "tools", "items": ["Docker", "Kubernetes", "Git", "CI/CD", "Linux", "Microservices", "GitHub Actions", "EAS", "Tailscale"] },
     { "group": "Testing", "icon": "list-check", "items": ["PyTest", "Unit Testing", "E2E Testing", "Testing Frameworks", "Code Review"] },
     { "group": "Methodologies & Compliance", "icon": "clipboard-check", "items": ["Agile", "Scrum", "SDLC", "HIPAA Compliance", "FDA 21 CFR Part 11"] }
   ],
@@ -133,11 +137,11 @@
       "end": null,
       "company": "Slay Development LLC",
       "company_note": null,
-      "role": "Founding Engineer (ParkBuds)",
+      "role": ["Founding Engineer,", "Infrastructure & Release Engineering", "(ParkBuds)"],
       "location": { "short": "Chicago, IL", "long": "Chicago, Illinois" },
       "bullets": [
-        "Built and maintained CI/CD, release, and infrastructure systems for a social app for theme-park fans, live on the App Store and Google Play (React Native, Supabase)",
-        "Ran a multi-agent workflow where Claude Code, Cursor, and Grok agents (via Paperclip) open and review PRs as their own GitHub Apps",
+        "Building and maintaining CI/CD, release, and infrastructure systems for a social app for theme-park fans, live on the App Store and Google Play (React Native, Supabase)",
+        "Running a multi-agent workflow where Claude Code, Cursor, and Grok agents (via Paperclip & Herdr) open and review PRs as their own GitHub Apps",
         "Built guardrails for agent work, such as a hook that blocks commits lacking an explicit bot identity",
         "Built the GitHub Actions + EAS release pipeline that ships iOS and Android builds to dev, staging, and production",
         "Strengthened staging database access controls and added checks that catch migration drift before it reaches production"
@@ -146,12 +150,15 @@
     {
       "start": { "year": 2025, "month": 1 },
       "end": { "year": 2026, "month": 8 },
-      "company": "Professional Development",
+      "company": "Independent Software Consultant",
       "company_note": null,
-      "role": "Web Application Developer",
+      "role": null,
       "location": { "short": "Chicago, IL", "long": "Chicago, Illinois" },
       "bullets": [
-        "Learned automation tools and frameworks to streamline development processes and enhance testing capabilities, with a focus on improving efficiency and code quality in web application development"
+        "schoolshopla.com (client): Refactored and redeployed a client site to DigitalOcean App Platform with deploy-on-push, using AI-authored pull requests under a dedicated bot identity enforced by a Claude Code hook",
+        "AI resume-tailoring pipeline: Built an n8n + LLM workflow that tailors resumes and cover letters; began productizing it as Role Stitch",
+        "Home lab and local AI: Ran 7 services on 3 machines over Tailscale; hosted local LLMs via Ollama and LiteLLM",
+        "Open source: Contributed to danielmiessler/LifeOS through issue tracking, and mentored a newer developer"
       ]
     },
     {
@@ -173,7 +180,7 @@
       "end": { "year": 2022, "month": 9 },
       "company": "McCarthy Code",
       "company_note": "(Independent Consulting Practice)",
-      "role": "Full-stack Web Developer",
+      "role": "Owner & Full-Stack Developer",
       "location": { "short": "Chicago, IL", "long": "Chicago, Illinois" },
       "bullets": [
         "Delivered 6 client engagements on time and within scope over 4 years, achieving 100% retention across contracts ranging from 3 to 18 months",

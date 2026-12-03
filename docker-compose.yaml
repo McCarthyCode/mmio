@@ -17,4 +17,5 @@ services:
     volumes:
       - ./app:/app
       - ./dev:/devtools:ro
+      - ./.gitignore:/devtools-repo/.gitignore:ro
     command: ["flask", "--app", "/devtools/live_reload.py", "run", "--host=0.0.0.0", "--port=8080", "--debug"]

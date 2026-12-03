@@ -21,5 +21,11 @@ dist/
 # Editor config
 .vscode
 
+# Editor temp files (vim swap and write-test files, backups, Emacs lock files)
+.*.sw[a-p]
+*~
+4913
+.#*
+
 # LLM worktrees
 .claude

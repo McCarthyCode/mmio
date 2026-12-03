@@ -118,7 +118,8 @@ These live in GitHub and Cloudflare, not in the repo:
 - **Environment `production-worker`** (Settings → Environments), with deployment
   branches limited to `main`, holding two secrets:
   - `CLOUDFLARE_API_TOKEN`: a custom token with Account → Workers Scripts: Edit and
-    Zone (`mattmccarthy.io`) → Workers Routes: Edit, and nothing else.
+    Zone (`mattmccarthy.io`) → Zone: Read and Workers Routes: Edit, and nothing else.
+    Zone: Read is what lets wrangler resolve the `zone_name` in `wrangler.toml`.
   - `CLOUDFLARE_ACCOUNT_ID`.
 - **Required status checks:** the "Protect default branch" ruleset can require the CI
   jobs before merging. Without that, CI reports but doesn't block.

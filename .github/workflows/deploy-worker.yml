@@ -5,7 +5,8 @@
 # Needs the GitHub Environment "production-worker", limited to the main branch,
 # holding two secrets:
 #   CLOUDFLARE_API_TOKEN  Account: Workers Scripts Edit;
-#                         Zone mattmccarthy.io: Workers Routes Edit
+#                         Zone mattmccarthy.io: Zone Read, Workers Routes Edit
+#                         (Zone Read lets wrangler look up the zone_name in wrangler.toml)
 #   CLOUDFLARE_ACCOUNT_ID
 # The job acts only as that Cloudflare token. It never writes to GitHub.
 name: Deploy CSP Worker

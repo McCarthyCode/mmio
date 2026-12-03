@@ -86,9 +86,12 @@ def check_index(build):
         parts = urlsplit(value)
         if parts.scheme or parts.netloc:
             continue  # external (https:, mailto:, //host)
-        if parts.path and not local_path(build, urljoin('/', parts.path)):
+        target = urljoin('/', parts.path) if parts.path else '/'
+        if parts.path and not local_path(build, target):
             error(f'index.html <{tag} {attr}="{value}">: no such file in the build')
-        if parts.fragment and not parts.path and parts.fragment not in page.ids:
+        # index.html is the only HTML page, so a fragment on it (#x, /#x,
+        # /index.html#x) must name an id there.
+        if parts.fragment and target in ('/', '/index.html') and parts.fragment not in page.ids:
             error(f'index.html <{tag} {attr}="{value}">: no element with id="{parts.fragment}"')
 
     for url, integrity in page.integrity:

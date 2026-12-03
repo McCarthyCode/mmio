@@ -23,7 +23,7 @@
   },
   "nav": [
     { "id": "services", "label": "Services", "title": "Services", "llms": "Claude Code setup, Expo release pipeline, and Django deploy & fix, each booked on Fiverr" },
-    { "id": "work", "label": "Work", "title": "Work", "llms": "Approach, demo repos and a video walkthrough" },
+    { "id": "work", "label": "Work", "title": "Work", "llms": "Approach, a video walkthrough and demo repos" },
     { "id": "about", "label": "About", "title": "About", "llms": "Professional summary" }
   ],
   "extra_anchors": [

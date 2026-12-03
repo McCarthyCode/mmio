@@ -4,6 +4,7 @@ __pycache__/
 *.pyc
 build/
 dist/
+node_modules/
 
 # OS-specific files
 .DS_Store

@@ -1,0 +1,12 @@
+{
+  "name": "mmio-csp-worker",
+  "private": true,
+  "description": "Cloudflare Worker that sends the site's CSP as a header with a per-request nonce. See docs/runbooks/43.md.",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "check": "wrangler deploy --dry-run --outdir dist"
+  },
+  "devDependencies": {
+    "wrangler": "4.170.0"
+  }
+}

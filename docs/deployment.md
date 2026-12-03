@@ -9,8 +9,9 @@ App Platform's free tier (up to three static-only apps). On every push to `main`
 `app/requirements.txt` and runs `python freeze.py build` in `app/`. That script
 renders every Flask route once (`/`, `llms.txt`/`.md`, `robots.txt`, and the four
 sitemap formats) plus `static/` into `app/build/`, and App Platform publishes those
-files. Nothing runs at request time, and there's no GitHub Actions workflow or image
-registry in the deploy path.
+files. Nothing runs at request time, and there's no image registry in the deploy path.
+App Platform deploys whatever lands on `main`; GitHub Actions doesn't gate or run that
+deploy. CI on the pull request is what catches a broken build first (see "CI" below).
 
 When you add a Flask route, add it to `PAGES` in `app/freeze.py`, or it won't exist
 in production.
@@ -41,8 +42,14 @@ domain and local dev. When you add a style, font or connect host, update both th
 tag and `POLICY` in `cloudflare/csp-worker/src/index.js`. A new script host goes in the
 meta tag only; the Worker's nonce covers it.
 
-Deploy the Worker from `cloudflare/csp-worker/` with `npx wrangler login` and then
-`npx wrangler deploy`. App Platform doesn't deploy it. Its routes are
+App Platform doesn't deploy the Worker. The `Deploy CSP Worker` workflow
+(`.github/workflows/deploy-worker.yml`) does, on every push to `main` that changes
+`cloudflare/csp-worker/`, and from the Actions tab on demand. It runs `wrangler deploy`
+with the wrangler version locked in `cloudflare/csp-worker/package-lock.json`, then
+checks the live site with `.github/scripts/check_live_csp.py`. It needs the
+`production-worker` environment and its two secrets (see "CI and CD settings" below).
+To deploy by hand instead, run `npm ci`, `npx wrangler login` and `npx wrangler deploy`
+in `cloudflare/csp-worker/`. Its routes are
 `mattmccarthy.io/*` and `www.mattmccarthy.io/*`; the redirect domains don't need it. In
 the Cloudflare dashboard, set the routes' request-limit failure mode to **Fail open**:
 past the Free plan's 100,000 requests a day, requests then skip the Worker and fall back
@@ -77,6 +84,44 @@ doctl apps update <app-id> --spec app.yaml
 ```
 
 Until that runs, App Platform keeps using the previous spec.
+
+### CI
+
+`.github/workflows/ci.yml` runs on every pull request to `main`, on pushes to `main`,
+and on demand. Its jobs run in parallel, each with a read-only token and no secrets:
+
+- **Build and check the site:** runs `python freeze.py build` in `app/` on the Python
+  version in `app/.python-version`, the same command App Platform runs. Then
+  `.github/scripts/check_site.py` checks that every page in `PAGES` was written, every
+  local link, `src` and CSS `url()` resolves, every `#fragment` (including the sitemap
+  and `llms.txt` links) names an `id` on the page, the sitemaps agree with each other
+  and `robots.txt`, and every `integrity=` hash matches the CDN file. Finally the Nu
+  Html Checker validates `index.html` (errors only). External links such as LinkedIn
+  aren't fetched, because LinkedIn answers bots with HTTP 999.
+- **CSP meta tag and Worker policy in sync:** `.github/scripts/check_csp.py` applies
+  the rules under "Content-Security-Policy" above.
+- **Build the CSP Worker (dry run):** `wrangler deploy --dry-run` bundles the Worker
+  and validates `wrangler.toml` without a Cloudflare login.
+- **Lint workflows:** `actionlint`.
+
+Each check runs locally too: `python .github/scripts/check_csp.py`, and
+`python .github/scripts/check_site.py app/build` after a build.
+
+Every action is pinned to a commit SHA, and the downloaded tools (Nu Html Checker,
+actionlint) to a version and sha256. Dependabot (`.github/dependabot.yml`) proposes
+updates monthly. No workflow merges, pushes or comments.
+
+### CI and CD settings
+
+These live in GitHub and Cloudflare, not in the repo:
+
+- **Environment `production-worker`** (Settings → Environments), with deployment
+  branches limited to `main`, holding two secrets:
+  - `CLOUDFLARE_API_TOKEN`: a custom token with Account → Workers Scripts: Edit and
+    Zone (`mattmccarthy.io`) → Workers Routes: Edit, and nothing else.
+  - `CLOUDFLARE_ACCOUNT_ID`.
+- **Required status checks:** the "Protect default branch" ruleset can require the CI
+  jobs before merging. Without that, CI reports but doesn't block.
 
 ### History
 

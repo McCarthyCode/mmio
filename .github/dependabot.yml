@@ -1,0 +1,24 @@
+# Keeps the pinned action SHAs and the Worker's wrangler version current.
+# Dependabot only opens PRs; they go through CI and review like any other.
+# The cooldown skips releases younger than a week, so a bad release has time
+# to be caught and yanked before it's proposed.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /cloudflare/csp-worker
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      wrangler:
+        patterns: ["*"]

@@ -1,0 +1,113 @@
+# Checks every PR to main. See docs/deployment.md ("CI") for what each job covers.
+# Read-only: no job writes to the repo, comments, merges or uses a secret.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  site:
+    name: Build and check the site
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    env:
+      # Nu Html Checker, from its npm package (the GitHub "latest" release is a
+      # moving tag). The sha256 is of the package tarball, checked before use.
+      VNU_VERSION: 26.11.28
+      VNU_SHA256: 1f686452591219dbe41e81c9ae66143f347036b6cf3890e0bd6a2c8201d9c3bb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          # Same major version App Platform's buildpack uses.
+          python-version-file: app/.python-version
+          cache: pip
+          cache-dependency-path: app/requirements.txt
+      - name: Install requirements
+        run: pip install -r app/requirements.txt
+      - name: Build (the command App Platform runs)
+        working-directory: app
+        run: python freeze.py build
+      - name: Check pages, links, sitemaps and SRI hashes
+        run: python .github/scripts/check_site.py app/build
+      - name: Validate HTML
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/vnu.tgz" "https://registry.npmjs.org/vnu-jar/-/vnu-jar-${VNU_VERSION}.tgz"
+          echo "${VNU_SHA256}  $RUNNER_TEMP/vnu.tgz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/vnu.tgz" -C "$RUNNER_TEMP" package/build/dist/vnu.jar
+          java -version
+          java -jar "$RUNNER_TEMP/package/build/dist/vnu.jar" --errors-only app/build/index.html
+
+  csp:
+    name: CSP meta tag and Worker policy in sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: app/.python-version
+      - run: python .github/scripts/check_csp.py
+
+  worker:
+    name: Build the CSP Worker (dry run)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: cloudflare/csp-worker
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: cloudflare/csp-worker/package-lock.json
+      - run: npm ci --ignore-scripts
+      # Bundles the Worker and validates wrangler.toml. Needs no Cloudflare login.
+      - run: npx wrangler deploy --dry-run --outdir dist
+
+  actionlint:
+    name: Lint workflows
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    env:
+      ACTIONLINT_VERSION: 1.7.12
+      ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run actionlint
+        run: |
+          tarball="actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$tarball" "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/$tarball"
+          echo "${ACTIONLINT_SHA256}  $RUNNER_TEMP/$tarball" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/$tarball" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint" -color

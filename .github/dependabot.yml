@@ -2,7 +2,8 @@
 # Dependabot only opens PRs; they go through CI and review like any other.
 # The cooldown skips releases younger than a week, so a bad release has time
 # to be caught and yanked before it's proposed. The release:patch label lets its
-# PRs pass the release-label check.
+# PRs pass the release-label check. Setting labels replaces Dependabot's defaults
+# (dependencies, github_actions, javascript), which this repo doesn't have.
 version: 2
 updates:
   - package-ecosystem: github-actions

@@ -10,7 +10,8 @@ name: Release label
 on:
   pull_request:
     branches: [main]
-    types: [opened, reopened, synchronize, labeled, unlabeled]
+    # "edited" covers a PR retargeted to main from another branch.
+    types: [opened, reopened, synchronize, labeled, unlabeled, edited]
 
 permissions: {}
 

@@ -91,13 +91,13 @@ jobs:
                 --jq '.[] | select(.merged_at != null and .base.ref == "main") | "\(.number) \([.labels[].name] | join(","))"'
             done | sort -un)
 
-            bump=patch
+            bump="patch"
             while read -r number labels; do
               [ -n "$number" ] || continue
               prs="$prs #$number"
               case ",$labels," in
-                *,release:major,*) bump=major ;;
-                *,release:minor,*) [ "$bump" = major ] || bump=minor ;;
+                *,release:major,*) bump="major" ;;
+                *,release:minor,*) [ "$bump" = major ] || bump="minor" ;;
               esac
             done <<<"$merged"
           fi

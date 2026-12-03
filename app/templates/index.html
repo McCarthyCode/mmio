@@ -157,16 +157,17 @@
               <h3 class="fs-4 mb-3">{{ video.title }}</h3>
               <div class="card mb-5 overflow-hidden p-0">
                 {#- No poster until the file exists, so the page doesn't request a missing image. #}
-                <video class="w-100"
-                       controls
-                       preload="none"
-                       {% if video.poster %}poster="{{ url_for('static', filename=video.poster) }}"{% endif %}
-                       aria-label="{{ video.title }}">
-                  <source src="{{ url_for('static', filename=video.src) }}" type="video/mp4">
-                  {% if video.captions %}
-                  <track kind="captions" src="{{ url_for('static', filename=video.captions) }}" srclang="en" label="English" default>
-                  {% endif %}
-                </video>
+                <div class="ratio ratio-16x9">
+                  <video controls
+                         preload="none"
+                         {% if video.poster %}poster="{{ url_for('static', filename=video.poster) }}"{% endif %}
+                         aria-label="{{ video.title }}">
+                    <source src="{{ url_for('static', filename=video.src) }}" type="video/mp4">
+                    {% if video.captions %}
+                    <track kind="captions" src="{{ url_for('static', filename=video.captions) }}" srclang="en" label="English" default>
+                    {% endif %}
+                  </video>
+                </div>
               </div>
             </section>
           </div>

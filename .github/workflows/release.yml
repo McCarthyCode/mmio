@@ -64,7 +64,7 @@ jobs:
           bump=$BUMP_INPUT
           pr=""
           if [ "$bump" = auto ]; then
-            bump=patch
+            bump="patch"
             pr=$(gh api "repos/$GH_REPO/commits/$SHA/pulls" \
               --jq '[.[] | select(.merged_at != null)][0].number // empty')
             if [ -n "$pr" ]; then

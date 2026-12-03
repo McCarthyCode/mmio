@@ -1,6 +1,6 @@
 # Cloudflare Worker that serves the site's CSP as a response header with a
 # per-request nonce. Deploy with `npx wrangler deploy` from this directory.
-# See docs/runbooks/43.md.
+# See docs/runbooks/043.md.
 name = "mmio-csp"
 main = "src/index.js"
 compatibility_date = "2026-11-01"

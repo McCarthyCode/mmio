@@ -2,7 +2,7 @@
 
 Usage: python .github/scripts/check_csp.py
 
-The policy lives in two places (docs/runbooks/43.md, 44.md):
+The policy lives in two places (docs/runbooks/043.md, 044.md):
 - the <meta http-equiv="Content-Security-Policy"> tag in app/templates/index.html,
   used on the DigitalOcean default domain, in local dev and when the Worker is
   skipped;
@@ -109,7 +109,7 @@ def main():
         print(f'ERROR: {e}')
     if errors:
         sys.exit(f'{len(errors)} CSP mismatch(es) between {TEMPLATE.relative_to(ROOT)} '
-                 f'and {WORKER.relative_to(ROOT)}. See docs/runbooks/44.md.')
+                 f'and {WORKER.relative_to(ROOT)}. See docs/runbooks/044.md.')
     print(f'CSP in sync: {", ".join(sorted(meta))}')
 
 

@@ -110,8 +110,9 @@ only on the events it cares about:
 - **Exactly one release label:** `.github/workflows/release-label.yml`; see
   "Releases" below.
 - **Runbook for this PR:** `.github/workflows/runbook.yml` fails unless the PR's own
-  changes add or modify `docs/runbooks/<PR number>.md`, the repo's convention for
-  every PR. A runbook with that number already on `main`, or one the PR deletes,
+  changes add or modify `docs/runbooks/NNN.md`, the repo's convention for every PR.
+  NNN is the PR number zero-padded to 3 digits (PR 55 → `docs/runbooks/055.md`), so
+  `ls docs/runbooks` lists runbooks in PR order. A runbook with that number already on `main`, or one the PR deletes,
   doesn't count. It lists the PR's files with `gh api`, so it needs no checkout and
   its token has only `pull-requests: read`. It re-runs on every push and when the PR
   is edited or retargeted. Dependabot's PRs are exempt: they only bump pins, and the

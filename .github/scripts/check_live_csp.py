@@ -2,7 +2,7 @@
 
 Usage: python .github/scripts/check_live_csp.py https://mattmccarthy.io
 
-Runs after `wrangler deploy` (docs/runbooks/43.md, "Verify after deploy"):
+Runs after `wrangler deploy` (docs/runbooks/043.md, "Verify after deploy"):
 - the homepage has a Content-Security-Policy header whose script-src is
   'nonce-…' 'strict-dynamic', with a nonce that changes between requests;
 - the homepage HTML has no CSP meta tag, and every <script> has the header's nonce;

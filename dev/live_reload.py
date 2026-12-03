@@ -6,17 +6,23 @@ this wraps the real app in the dev container only. app/ and the production build
 
 The wrapper adds <script src="/__livereload.js"> to HTML responses. That script
 opens a Server-Sent Events stream at /__livereload, which sends a token built
-from this process's boot ID and the newest modification time under app/. The
-page reloads when the token changes:
-  - Template, content, CSS or JS edits change the modification time.
+from this process's boot ID and a hash of the path, modification time and size
+of every file under app/ that the repo's .gitignore rules don't exclude. The page
+reloads when the token changes:
+  - Editing, adding, deleting or renaming a template, content, CSS or JS file
+    changes the hash. Git-ignored files, such as editor swap files, don't.
   - A .py edit makes Flask's debug reloader restart the process. The stream
     drops, EventSource reconnects on its own, and the new boot ID differs.
 
 Both pieces come from the page's own origin, so the page's CSP allows them
 ('self') and stays enforced in development.
 """
+import hashlib
+import logging
+import os
 import time
 import uuid
+from fnmatch import fnmatchcase
 from pathlib import Path
 
 from app import app
@@ -24,7 +30,10 @@ from app import app
 SCRIPT_PATH = '/__livereload.js'
 EVENTS_PATH = '/__livereload'
 SCRIPT_TAG = f'<script src="{SCRIPT_PATH}" defer></script>'.encode()
-SKIP_DIRS = {'__pycache__', 'build'}
+# docker-compose.yaml mounts the repo's root .gitignore here. Its rules see app/
+# as REPO_SUBDIR/, so anchored patterns keep their meaning from the repo root.
+REPO_GITIGNORE = Path('/devtools-repo/.gitignore')
+REPO_SUBDIR = 'app'
 POLL_SECONDS = 0.5
 KEEPALIVE_SECONDS = 15
 
@@ -39,18 +48,67 @@ CLIENT_JS = f"""\
 """.encode()
 
 
-def latest_mtime(root):
-    # Directories count too: deleting or renaming a file changes its
-    # directory's modification time.
-    latest = root.stat().st_mtime_ns
-    for path in root.rglob('*'):
-        if SKIP_DIRS.intersection(path.relative_to(root).parts):
+log = logging.getLogger(__name__)
+warned = set()
+
+
+def load_rules(gitignore, base):
+    """Rules from one .gitignore, as (base, segments, anchored, dir_only).
+
+    Only what this repo uses: basename globs, a trailing / (directories only) and
+    a leading / (anchored to the .gitignore's directory). Lines using !, \\, **
+    or a middle / without a leading one are skipped with a warning.
+    """
+    rules = []
+    for line in gitignore.read_text().splitlines() if gitignore.is_file() else []:
+        line = line.rstrip()
+        pattern = line.strip('/')
+        if not line or line.startswith('#'):
             continue
-        try:
-            latest = max(latest, path.stat().st_mtime_ns)
-        except FileNotFoundError:
-            pass  # Deleted between listing and stat; the directory mtime covers it.
-    return latest
+        if line[0] == '!' or '\\' in line or '**' in line or ('/' in pattern and line[0] != '/'):
+            if (gitignore, line) not in warned:
+                warned.add((gitignore, line))
+                log.warning('live reload ignores unsupported .gitignore line in %s: %s', gitignore, line)
+            continue
+        rules.append((base, pattern.split('/'), line[0] == '/', line.endswith('/')))
+    return rules
+
+
+def matches(rule, parts, is_dir):
+    base, segments, anchored, dir_only = rule
+    rest = parts[len(base):]
+    if parts[:len(base)] != base or not rest or (dir_only and not is_dir):
+        return False
+    if anchored:
+        return len(rest) == len(segments) and all(map(fnmatchcase, rest, segments))
+    return fnmatchcase(rest[-1], segments[0])
+
+
+def ignored(rules, parts, is_dir):
+    return any(matches(rule, parts, is_dir) for rule in rules)
+
+
+def fingerprint(root):
+    # Directory mtimes aren't used: creating a swap file changes them too. A
+    # deletion or rename still shows, as an entry that disappears or moves.
+    # Ignored directories are pruned, so nothing below them can be re-included,
+    # the same as in git.
+    rules = load_rules(REPO_GITIGNORE, ())
+    entries = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        rel = (REPO_SUBDIR, *Path(dirpath).relative_to(root).parts)
+        if '.gitignore' in filenames:
+            rules += load_rules(Path(dirpath, '.gitignore'), rel)
+        dirnames[:] = [d for d in dirnames if not ignored(rules, (*rel, d), True)]
+        for name in filenames:
+            if ignored(rules, (*rel, name), False):
+                continue
+            try:
+                st = os.stat(os.path.join(dirpath, name))
+            except FileNotFoundError:
+                continue  # Deleted between listing and stat, or a dangling link.
+            entries.append(f'{"/".join((*rel, name))}\0{st.st_mtime_ns}\0{st.st_size}')
+    return hashlib.sha256('\n'.join(sorted(entries)).encode()).hexdigest()[:16]
 
 
 class LiveReload:
@@ -75,7 +133,7 @@ class LiveReload:
     def events(self):
         last_token, last_sent = None, 0.0
         while True:
-            token = f'{self.boot_id}-{latest_mtime(self.watch_root)}'
+            token = f'{self.boot_id}-{fingerprint(self.watch_root)}'
             now = time.monotonic()
             if token != last_token:
                 yield f'data: {token}\n\n'.encode()

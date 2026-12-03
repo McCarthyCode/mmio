@@ -5,7 +5,7 @@
 // in a <meta> tag isn't supported. App Platform static sites can't set headers,
 // so this Worker moves the policy from the page's <meta> tag into a header with a
 // fresh nonce and puts that nonce on every <script>, including the ones Cloudflare
-// injected upstream. See issue #1 and docs/runbooks/43.md.
+// injected upstream. See issue #1 and docs/runbooks/043.md.
 //
 // 'strict-dynamic' is needed because the injected script builds a second inline
 // script inside a hidden iframe, which can't carry a nonce. With 'strict-dynamic',

@@ -4,8 +4,9 @@
 #
 # Needs the GitHub Environment "production-worker", limited to the main branch,
 # holding two secrets:
-#   CLOUDFLARE_API_TOKEN  Account: Workers Scripts Edit;
-#                         Zone mattmccarthy.io: Workers Routes Edit
+#   CLOUDFLARE_API_TOKEN  Account API token "mmio-deploy-worker":
+#                         Entire Active account: Workers Editor;
+#                         Zone mattmccarthy.io: Workers Routes Write
 #   CLOUDFLARE_ACCOUNT_ID
 # The job acts only as that Cloudflare token. It never writes to GitHub.
 name: Deploy CSP Worker

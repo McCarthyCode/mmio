@@ -110,12 +110,13 @@ only on the events it cares about:
 - **Exactly one release label:** `.github/workflows/release-label.yml`; see
   "Releases" below.
 - **Runbook for this PR:** `.github/workflows/runbook.yml` fails unless the PR's own
-  changes add or modify `docs/runbooks/<PR number>.md`, the repo's convention for
-  every PR. A runbook with that number already on `main`, or one the PR deletes,
-  doesn't count. It lists the PR's files with `gh api`, so it needs no checkout and
-  its token has only `pull-requests: read`. It re-runs on every push and when the PR
-  is edited or retargeted. Dependabot's PRs are exempt: they only bump pins, and the
-  skipped job reports as passing.
+  changes add or modify `docs/runbooks/NNN.md`, the repo's convention for every PR.
+  NNN is the PR number zero-padded to 3 digits (PR 55 → `docs/runbooks/055.md`), so
+  `ls docs/runbooks` lists runbooks in PR order. A runbook with that number already
+  on `main`, or one the PR deletes, doesn't count. It lists the PR's files with
+  `gh api`, so it needs no checkout and its token has only `pull-requests: read`. It
+  re-runs on every push and when the PR is edited or retargeted. Dependabot's PRs are
+  exempt: they only bump pins, and the skipped job reports as passing.
 
 Both fail red but are advisory: they only block the merge if they're marked required
 in `main`'s ruleset (see "CI and CD settings").
@@ -172,16 +173,20 @@ These live in GitHub and Cloudflare, not in the repo:
 
 - **Environment `production-worker`** (Settings → Environments), with deployment
   branches limited to `main`, holding two secrets:
-  - `CLOUDFLARE_API_TOKEN`: a custom token with Account → Workers Scripts: Edit and
-    Zone (`mattmccarthy.io`) → Workers Routes: Edit, and nothing else.
-  - `CLOUDFLARE_ACCOUNT_ID`.
+  - `CLOUDFLARE_API_TOKEN`: the Account API token `mmio-deploy-worker`, with two
+    permission policies and nothing else: "Entire Active account" → Workers Editor,
+    and zone `mattmccarthy.io` → Workers Routes Write. No expiration, all IPs
+    allowed. Workers Editor is account-level, so it does nothing in a zone-scoped
+    policy. Editing the token's permissions keeps its value, so the secret doesn't
+    need updating. Runbook 49 has troubleshooting.
+  - `CLOUDFLARE_ACCOUNT_ID`: the account ID, not the zone ID ("Account ID" in the
+    zone's Overview sidebar).
 - **Labels `release:patch`, `release:minor` and `release:major`** (Issues → Labels),
   for the release workflow and the release-label check. Dependabot's config refers to
   `release:patch`, so it must exist.
 - **Required status checks:** the "Protect default branch" ruleset can require the CI
   jobs, the "Exactly one release label" check and the "Runbook for this PR" check
-  before merging. Without that, they
-  report but don't block.
+  before merging. Without that, they report but don't block.
 
 ### History
 

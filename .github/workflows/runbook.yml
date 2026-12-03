@@ -1,6 +1,7 @@
 # Checks that every PR to main adds or changes its own runbook at
-# docs/runbooks/<PR number>.md, the repo's convention. See docs/deployment.md
-# ("CI").
+# docs/runbooks/NNN.md, where NNN is the PR number zero-padded to 3 digits
+# (PR 55 -> docs/runbooks/055.md), the repo's convention. See
+# docs/deployment.md ("CI").
 #
 # Only the PR's own changes count: a runbook with this number that's already on
 # main, or one the PR deletes, doesn't pass. The changed files come from the API,
@@ -38,7 +39,8 @@ jobs:
       - name: Check the PR's changed files
         run: |
           set -euo pipefail
-          expected="docs/runbooks/${PR_NUMBER}.md"
+          # The PR number zero-padded to 3 digits, e.g. 55 -> docs/runbooks/055.md.
+          expected="docs/runbooks/$(printf '%03d' "$PR_NUMBER").md"
           # Files the PR adds, modifies or renames into place; not ones it removes.
           changed=$(gh api "repos/$GH_REPO/pulls/$PR_NUMBER/files" --paginate \
             --jq '.[] | select(.status != "removed") | .filename')
@@ -48,5 +50,5 @@ jobs:
             exit 0
           fi
 
-          echo "::error::This PR doesn't add or change its runbook. Add $expected to this PR."
+          echo "::error::This PR doesn't add or change its runbook. Add $expected (the PR number zero-padded to 3 digits) to this PR."
           exit 1

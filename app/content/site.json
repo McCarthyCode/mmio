@@ -16,7 +16,8 @@
     "headshot_alt": "Profile photo of Matt McCarthy",
     "social": [
       { "name": "LinkedIn", "handle": "in/mccarthycode", "href": "https://www.linkedin.com/in/mccarthycode", "icon": "linkedin" },
-      { "name": "GitHub", "handle": "mccarthycode", "href": "https://github.com/mccarthycode", "icon": "github" }
+      { "name": "GitHub", "handle": "mccarthycode", "href": "https://github.com/mccarthycode", "icon": "github" },
+      { "name": "Resume", "handle": "PDF format", "href": "#TODO-resume-pdf", "icon": "file-earmark-person" }
     ],
     "email": "matt@mattmccarthy.io"
   },

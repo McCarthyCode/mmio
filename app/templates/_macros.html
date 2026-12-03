@@ -15,7 +15,10 @@
   <a class="{{ cls }}"
      href="{{ href }}"
      target="_blank"
-     rel="noopener noreferrer">{{ caller() }}</a>
+     aria-label="TODO"
+     data-bs-toggle="tooltip"
+     data-bs-title="{{ href }}"
+     rel="noopener noreferrer">{{ caller() }}<i class="bi bi-box-arrow-up-right small ms-2"></i></a>
 {%- endmacro %}
 
 {% macro service_card(s) -%}

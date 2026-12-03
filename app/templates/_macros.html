@@ -15,10 +15,9 @@
   <a class="{{ cls }}"
      href="{{ href }}"
      target="_blank"
-     aria-label="TODO"
      data-bs-toggle="tooltip"
      data-bs-title="{{ href }}"
-     rel="noopener noreferrer">{{ caller() }}<i class="bi bi-box-arrow-up-right small ms-2"></i></a>
+     rel="noopener noreferrer">{{ caller() }}<i class="bi bi-box-arrow-up-right small ms-2" aria-hidden="true"></i><span class="visually-hidden"> (opens in a new tab)</span></a>
 {%- endmacro %}
 
 {% macro service_card(s) -%}

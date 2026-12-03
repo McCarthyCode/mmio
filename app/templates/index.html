@@ -98,7 +98,7 @@
                 </div>
                 <ul class="flex-row gap-3 gap-lg-0 gap-xl-3 justify-content-center justify-content-lg-evenly justify-content-xl-center nav nav-pills py-2 social"
                     aria-label="External profile links">
-                  {% for s in c.profile.social %}
+                  {% for s in c.profile.social + [c.profile.resume] %}
                   <li class="card nav-item rounded-4">
                     <a href="{{ s.href }}"
                        class="nav-link rounded-4"
@@ -176,7 +176,7 @@
               <div class="card pt-3 px-3 text-body-secondary">
                 <p>{{ c.about.summary | inline }}</p>
                 <p>
-                  {% call m.external_link(c.about.resume_href, 'link-body-emphasis fw-bold') -%}
+                  {% call m.external_link(c.profile.resume.href, 'link-body-emphasis fw-bold') -%}
                     <i class="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i>Full resume (PDF)
                   {%- endcall %}
                 </p>

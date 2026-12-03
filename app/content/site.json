@@ -16,9 +16,9 @@
     "headshot_alt": "Profile photo of Matt McCarthy",
     "social": [
       { "name": "LinkedIn", "handle": "in/mccarthycode", "href": "https://www.linkedin.com/in/mccarthycode", "icon": "linkedin" },
-      { "name": "GitHub", "handle": "mccarthycode", "href": "https://github.com/mccarthycode", "icon": "github" },
-      { "name": "Resume", "handle": "PDF format", "href": "#TODO-resume-pdf", "icon": "file-earmark-person" }
+      { "name": "GitHub", "handle": "mccarthycode", "href": "https://github.com/mccarthycode", "icon": "github" }
     ],
+    "resume": { "name": "Resume", "handle": "PDF format", "href": "#TODO-resume-pdf", "icon": "file-earmark-person" },
     "email": "matt@mattmccarthy.io"
   },
   "nav": [
@@ -117,7 +117,6 @@
   },
   "about": {
     "summary": "**Full-stack software engineer** in Chicago with {years}+ years building web applications in regulated **healthcare and commercial** environments, using **Angular, TypeScript and Python/Django** on **Docker, GCP and Kubernetes**.",
-    "resume_href": "#TODO-resume-pdf",
     "email_label": "Other inquiries:"
   },
   "skills": [

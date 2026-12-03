@@ -118,10 +118,18 @@ updates monthly. No workflow merges, pushes commits or comments; the release wor
 each deploy App Platform makes has a version. It reads the latest `vX.Y.Z` tag (other
 tags, such as `pr45-pre-rebase` or ones with leading zeros, are ignored) and bumps it:
 
-- **patch** by default;
-- **minor** or **major** if a PR merged since the latest tag carries the label
-  `release:minor` or `release:major` (the highest one wins). Add the label before
-  merging.
+- **patch** if the PRs merged since the latest tag carry `release:patch`, or if the
+  push had no labelled PR behind it (a direct push);
+- **minor** or **major** if one of those PRs carries `release:minor` or
+  `release:major`. The highest label wins.
+
+Every PR to `main` needs exactly one of `release:patch`, `release:minor` or
+`release:major`. `.github/workflows/release-label.yml` checks this on each PR, and
+re-checks whenever a label is added or removed: it fails with no release label or with
+more than one. It reads the labels from the event payload, so it makes no API call and
+its token has no permissions. The check fails red, but it only blocks the merge if
+it's marked required in `main`'s ruleset (see "CI and CD settings"). Dependabot's PRs
+get `release:patch` from `.github/dependabot.yml`.
 
 It then runs `gh release create` on the pushed commit, with GitHub's generated notes
 since the previous tag, and marks the release as latest. The tag and release come from
@@ -151,10 +159,12 @@ These live in GitHub and Cloudflare, not in the repo:
   - `CLOUDFLARE_API_TOKEN`: a custom token with Account → Workers Scripts: Edit and
     Zone (`mattmccarthy.io`) → Workers Routes: Edit, and nothing else.
   - `CLOUDFLARE_ACCOUNT_ID`.
-- **Labels `release:minor` and `release:major`** (Issues → Labels), for the release
-  workflow. Without them every release is a patch.
+- **Labels `release:patch`, `release:minor` and `release:major`** (Issues → Labels),
+  for the release workflow and the release-label check. Dependabot's config refers to
+  `release:patch`, so it must exist.
 - **Required status checks:** the "Protect default branch" ruleset can require the CI
-  jobs before merging. Without that, CI reports but doesn't block.
+  jobs, and the "Exactly one release label" check, before merging. Without that, they
+  report but don't block.
 
 ### History
 

@@ -1,8 +1,9 @@
 # Publishes a versioned GitHub release for every push to main.
 # See docs/deployment.md ("Releases").
 #
-# The version is the latest vX.Y.Z tag plus one patch. Label the PR
-# "release:minor" or "release:major" before merging to bump that part instead.
+# The version is the latest vX.Y.Z tag with one part bumped. Every PR carries one
+# of "release:patch", "release:minor" or "release:major" (release-label.yml checks
+# this); a push with no labelled PR behind it is a patch.
 # The highest label across every PR merged since the latest tag wins, so a
 # label still counts when its own run was skipped.
 # The release notes are GitHub's generated notes since the previous tag.
@@ -98,6 +99,7 @@ jobs:
               case ",$labels," in
                 *,release:major,*) bump="major" ;;
                 *,release:minor,*) [ "$bump" = major ] || bump="minor" ;;
+                *,release:patch,*) ;;  # already the floor
               esac
             done <<<"$merged"
           fi

@@ -172,16 +172,20 @@ These live in GitHub and Cloudflare, not in the repo:
 
 - **Environment `production-worker`** (Settings → Environments), with deployment
   branches limited to `main`, holding two secrets:
-  - `CLOUDFLARE_API_TOKEN`: a custom token with Account → Workers Scripts: Edit and
-    Zone (`mattmccarthy.io`) → Workers Routes: Edit, and nothing else.
-  - `CLOUDFLARE_ACCOUNT_ID`.
+  - `CLOUDFLARE_API_TOKEN`: a custom token (Cloudflare → Account API tokens) with two
+    permission policies and nothing else: the account that holds the `mmio-csp`
+    Worker → Workers Scripts: Write, and zone `mattmccarthy.io` → Workers Routes:
+    Write. Workers Scripts is account-level, so it does nothing in a zone-scoped
+    policy. Editing the token's permissions keeps its value, so the secret doesn't
+    need updating. Runbook 49 has troubleshooting.
+  - `CLOUDFLARE_ACCOUNT_ID`: the account ID, not the zone ID ("Account ID" in the
+    zone's Overview sidebar).
 - **Labels `release:patch`, `release:minor` and `release:major`** (Issues → Labels),
   for the release workflow and the release-label check. Dependabot's config refers to
   `release:patch`, so it must exist.
 - **Required status checks:** the "Protect default branch" ruleset can require the CI
   jobs, the "Exactly one release label" check and the "Runbook for this PR" check
-  before merging. Without that, they
-  report but don't block.
+  before merging. Without that, they report but don't block.
 
 ### History
 

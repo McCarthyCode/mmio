@@ -73,23 +73,11 @@
   </div>
 {%- endmacro %}
 
-{% macro case_study_card(cs) -%}
-  <div class="col">
-    <div class="card h-100">
-      <div class="card-body">
-        <h4 class="fs-5">{% if cs.client is defined %}{{ cs.client or 'Client platform' }}: {% endif %}{{ cs.title }}</h4>
-        <p class="small text-secondary-emphasis mb-2">{{ cs.stack }}</p>
-        <p class="mb-0">{{ cs.body | inline }}</p>
-      </div>
-    </div>
-  </div>
-{%- endmacro %}
-
 {% macro approach_card(p) -%}
   <div class="col">
     <div class="card h-100">
       <div class="card-body">
-        {{ icon_heading(p.title, p.icon) }}
+        {{ icon_heading(p.title, p.icon, level=4) }}
         <p class="mb-0 text-secondary-emphasis">{{ p.body | inline }}</p>
       </div>
     </div>

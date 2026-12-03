@@ -22,7 +22,7 @@
   },
   "nav": [
     { "id": "services", "label": "Services", "title": "Services", "llms": "Claude Code setup, Expo release pipeline, and Django deploy & fix, each booked on Fiverr" },
-    { "id": "work", "label": "Work", "title": "Work", "llms": "Approach, demo repos, a video walkthrough and case studies" },
+    { "id": "work", "label": "Work", "title": "Work", "llms": "Approach, demo repos and a video walkthrough" },
     { "id": "about", "label": "About", "title": "About", "llms": "Professional summary" }
   ],
   "extra_anchors": [
@@ -31,8 +31,7 @@
   ],
   "hero": {
     "heading": "I set up AI coding agents, mobile release pipelines, and Django deploys that just work.",
-    "intro": "Fixed-scope jobs for founders and small teams, each delivered as a **tested, readable pull request** with a runbook you can keep.",
-    "gigs_label": "View my gigs on Fiverr:"
+    "intro": "Fixed-scope jobs for founders and small teams, each delivered as a **tested, readable pull request** with a runbook you can keep."
   },
   "services": [
     {

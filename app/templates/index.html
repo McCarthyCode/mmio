@@ -139,7 +139,7 @@
                      aria-labelledby="work-heading">
               <h2 id="work-heading" class="mb-4 mt-5">Work</h2>
 
-              <h3 class="fs-4 my-3">Key Approach</h3>
+              <h3 class="fs-4 my-3">Key approach</h3>
               <div class="row row-cols-1 row-cols-md-3 g-3 mb-5">
                 {% for p in c.work.approach.points %}
                 {{ m.approach_card(p) }}
@@ -155,7 +155,7 @@
 
               {% set video = c.work.video %}
               <h3 class="fs-4 mb-3">{{ video.title }}</h3>
-              <div class="card mb-5 p-0">
+              <div class="card mb-5 overflow-hidden p-0">
                 {#- No poster until the file exists, so the page doesn't request a missing image. #}
                 <video class="w-100"
                        controls

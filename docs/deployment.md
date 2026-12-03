@@ -104,6 +104,22 @@ and on demand. Its jobs run in parallel, each with a read-only token and no secr
   and validates `wrangler.toml` without a Cloudflare login.
 - **Lint workflows:** `actionlint`.
 
+Two more checks run on each PR to `main`, each in its own workflow so it re-runs
+only on the events it cares about:
+
+- **Exactly one release label:** `.github/workflows/release-label.yml`; see
+  "Releases" below.
+- **Runbook for this PR:** `.github/workflows/runbook.yml` fails unless the PR's own
+  changes add or modify `docs/runbooks/<PR number>.md`, the repo's convention for
+  every PR. A runbook with that number already on `main`, or one the PR deletes,
+  doesn't count. It lists the PR's files with `gh api`, so it needs no checkout and
+  its token has only `pull-requests: read`. It re-runs on every push and when the PR
+  is edited or retargeted. Dependabot's PRs are exempt: they only bump pins, and the
+  skipped job reports as passing.
+
+Both fail red but are advisory: they only block the merge if they're marked required
+in `main`'s ruleset (see "CI and CD settings").
+
 Each check runs locally too: `python .github/scripts/check_csp.py`, and
 `python .github/scripts/check_site.py app/build` after a build.
 
@@ -163,7 +179,8 @@ These live in GitHub and Cloudflare, not in the repo:
   for the release workflow and the release-label check. Dependabot's config refers to
   `release:patch`, so it must exist.
 - **Required status checks:** the "Protect default branch" ruleset can require the CI
-  jobs, and the "Exactly one release label" check, before merging. Without that, they
+  jobs, the "Exactly one release label" check and the "Runbook for this PR" check
+  before merging. Without that, they
   report but don't block.
 
 ### History

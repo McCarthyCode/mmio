@@ -27,7 +27,7 @@
     { "id": "about", "label": "About", "title": "About", "llms": "Professional summary" }
   ],
   "extra_anchors": [
-    { "id": "skills", "title": "Skills", "llms": "Core competencies across AI & agents, frontend, backend, databases & cloud, DevOps, testing, and compliance" },
+    { "id": "skills", "title": "Skills", "llms": "Core competencies across frontend, backend, databases & cloud, DevOps, testing, and AI & agents" },
     { "id": "experience", "title": "Experience", "llms": "Professional experience, 2018-present" }
   ],
   "hero": {
@@ -123,13 +123,12 @@
     "email_label": "Other inquiries:"
   },
   "skills": [
-    { "group": "AI & Agents", "icon": "robot", "items": ["Claude Code", "Cursor", "Copilot", "Paperclip", "Herdr", "n8n", "Ollama", "LiteLLM"] },
     { "group": "Frontend", "icon": "display", "items": ["Angular", "React", "TypeScript", "JavaScript (ES5+)", "RxJS", "HTML5", "CSS3", "Bootstrap", "React Native", "Expo"] },
     { "group": "Backend", "icon": "hdd-rack", "items": ["Python", "Django", "Flask", "Node.js", "REST APIs", "GraphQL", "Supabase", "Strapi"] },
     { "group": "Databases & Cloud", "icon": "database", "items": ["SQL", "PostgreSQL", "MariaDB", "GCP", "AWS", "Azure", "DigitalOcean"] },
     { "group": "DevOps & Tools", "icon": "tools", "items": ["Docker", "Kubernetes", "Git", "CI/CD", "Linux", "Microservices", "GitHub Actions", "EAS", "Tailscale"] },
     { "group": "Testing", "icon": "list-check", "items": ["PyTest", "Unit Testing", "E2E Testing", "Testing Frameworks", "Code Review"] },
-    { "group": "Methodologies & Compliance", "icon": "clipboard-check", "items": ["Agile", "Scrum", "SDLC", "HIPAA Compliance", "FDA 21 CFR Part 11"] }
+    { "group": "AI & Agents", "icon": "robot", "items": ["Claude Code", "Cursor", "Copilot", "Paperclip", "Herdr", "n8n", "Ollama", "LiteLLM"] }
   ],
   "experience": [
     {

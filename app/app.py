@@ -9,7 +9,7 @@ from markupsafe import Markup, escape
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 
-# All page copy lives here. See docs/runbooks/45.md.
+# All page copy lives here. See docs/runbooks/045.md.
 CONTENT_PATH = Path(__file__).parent / 'content' / 'site.json'
 
 app = Flask(__name__)
@@ -53,7 +53,7 @@ def load_content():
     # production site is frozen once at build time, so this costs nothing there.
     with CONTENT_PATH.open(encoding='utf-8') as f:
         content = json.load(f)
-    # Strings may use {years}; see docs/runbooks/45.md.
+    # Strings may use {years}; see docs/runbooks/045.md.
     return _fill(content, {'years': str(years_of_experience(content))})
 
 

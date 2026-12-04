@@ -1,0 +1,149 @@
+{#- Reusable markup for repeated content. Content comes from content/site.json. -#}
+
+{% macro dates(item, sep) -%}
+  {{ item.start.year }}{{ sep }}{{ item.end.year if item.end else 'present' }}
+{%- endmacro %}
+
+{% macro icon_heading(title, icon, level=3) -%}
+  <div class="align-items-baseline d-flex gap-2 justify-content-between mb-2">
+    <h{{ level }} class="fs-5">{{ title }}</h{{ level }}>
+    <i class="bi bi-{{ icon }} fs-4" aria-hidden="true"></i>
+  </div>
+{%- endmacro %}
+
+{% macro external_link(href, cls) -%}
+  <a class="{{ cls }}"
+     href="{{ href }}"
+     target="_blank"
+     data-bs-toggle="tooltip"
+     data-bs-title="{{ href }}"
+     rel="noopener noreferrer">{{ caller() }}<i class="bi bi-box-arrow-up-right small ms-2" aria-hidden="true"></i><span class="visually-hidden"> (opens in a new tab)</span></a>
+{%- endmacro %}
+
+{% macro service_card(s) -%}
+  <div class="col">
+    <div class="card h-100">
+      <div class="card-body d-flex flex-column">
+        <div class="d-flex flex-grow-1 gap-4">
+          <div class="col d-flex flex-column flex-grow-1">
+            {{ icon_heading(s.title, s.icon) }}
+            <p class="fw-semibold fst-italic">{{ s.outcome | inline }}</p>
+            <ul class="d-flex d-md-none d-xl-flex flex-column gap-1 ps-3 small text-secondary-emphasis">
+              {% for d in s.deliverables %}
+              <li>{{ d | inline }}</li>
+              {% endfor %}
+            </ul>
+            <p class="fw-bold mb-2 mt-auto">{{ s.price }}</p>
+            {% call external_link(s.fiverr_href, 'btn btn-primary fw-bold rounded-4') -%}
+              View on Fiverr<span class="visually-hidden">: {{ s.title }}</span>
+            {%- endcall %}
+          </div>
+          <ul class="col d-none d-md-flex d-xl-none flex-column gap-1 ps-3 small text-secondary-emphasis m-0 justify-content-center">
+            {% for d in s.deliverables %}
+            <li>{{ d | inline }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endmacro %}
+
+{% macro demo_card(d) -%}
+  <div class="col">
+    <div class="card h-100">
+      {#- Like the service cards: one per row with the screenshot beside the text
+          at md and lg, stacked in three columns at xl. -#}
+      <div class="card-body d-flex flex-column flex-md-row flex-xl-column gap-3 gap-md-4 gap-xl-3">
+        <div class="col-12 col-md-5 col-xl-12">
+          {% if d.screenshot %}
+          <img class="img-fluid rounded-3"
+               src="{{ url_for('static', filename=d.screenshot) }}"
+               alt="{{ d.screenshot_alt }}"
+               loading="lazy">
+          {% else %}
+          <div class="bg-body-tertiary ratio ratio-16x9 rounded-3" aria-hidden="true">
+            <div class="align-items-center d-flex justify-content-center text-body-secondary">
+              <i class="bi bi-image fs-1"></i>
+            </div>
+          </div>
+          {% endif %}
+        </div>
+        <div class="d-flex flex-column flex-grow-1">
+          <h4 class="fs-5"><code>{{ d.repo }}</code></h4>
+          <p class="small text-secondary-emphasis">{{ d.blurb | inline }}</p>
+          {% call external_link(d.href, 'link-body-emphasis mt-auto') -%}
+            <i class="bi bi-github me-1" aria-hidden="true"></i>View repo<span class="visually-hidden">: {{ d.repo }} on GitHub</span>
+          {%- endcall %}
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endmacro %}
+
+{% macro approach_card(p) -%}
+  <div class="col">
+    <div class="card h-100">
+      <div class="card-body">
+        {{ icon_heading(p.title, p.icon, level=4) }}
+        <p class="mb-0 text-secondary-emphasis">{{ p.body | inline }}</p>
+      </div>
+    </div>
+  </div>
+{%- endmacro %}
+
+{% macro skill_card(g) -%}
+  <div class="col">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="align-items-baseline d-flex gap-2 justify-content-between mb-2" aria-hidden="true">
+          <h3 class="fs-5">{{ g.group }}</h3>
+          <i class="bi bi-{{ g.icon }} fs-4"></i>
+        </div>
+        <ul class="d-inline-flex flex-wrap gap-1 list-unstyled m-0">
+          {% for item in g['items'] %}
+          <li class="badge bg-body text-body-emphasis">{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+{%- endmacro %}
+
+{#- A bullet is a string, or {"text": ..., "sr": ...} when screen readers need
+    different wording (for example "~" and arrows). -#}
+{% macro bullet_text(b, sr=False) -%}
+  {%- if b is mapping -%}{{ b.sr if sr else b.text }}{%- else -%}{{ b }}{%- endif -%}
+{%- endmacro %}
+
+{#- A role is a string, a list of segments that each stay on one line, or null
+    when the company name already says it (an independent consultant). -#}
+{% macro experience_sr(job) -%}
+  <h3>{{ dates(job, ' to ') }}: {% if job.role %}{{ job.role if job.role is string else job.role | join(' ') }} at {% endif %}{{ job.company }}{% if job.company_note %} {{ job.company_note }}{% endif %} in {{ job.location.long }}</h3>
+  {% for b in job.bullets %}
+  <p>{{ bullet_text(b, sr=True) }}</p>
+  {% endfor %}
+{%- endmacro %}
+
+{% macro experience_item(job) -%}
+  <li class="d-sm-flex">
+    <p class="dates text-nowrap text-uppercase">{{ dates(job, ' – ') }}</p>
+    <div>
+      <h3 class="fs-5">
+        <span class="text-nowrap">{{ job.company }}</span>
+        {% if job.company_note %}<span class="text-nowrap">{{ job.company_note }}</span>{% endif %}
+      </h3>
+      <p>
+        {% if job.role %}
+        {% for part in ([job.role] if job.role is string else job.role) %}<span class="text-nowrap">{{ part }}</span> {% endfor %}&mdash;
+        {% endif %}
+        <span class="text-nowrap">{{ job.location.short }}</span>
+      </p>
+      <ul class="d-flex flex-column gap-3 list-unstyled text-secondary-emphasis">
+        {% for b in job.bullets %}
+        <li>{{ bullet_text(b) }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </li>
+{%- endmacro %}

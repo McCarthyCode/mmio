@@ -1,0 +1,198 @@
+{
+  "meta": {
+    "site_url": "https://mattmccarthy.io",
+    "title": "Matt McCarthy | Claude Code, Expo Release & Django Deploy Services",
+    "description": "Matt McCarthy sets up Claude Code for repos and teams, builds Expo release pipelines to the App Store and Google Play, and deploys and fixes Django apps. Full-stack engineer, {years}+ years.",
+    "og_description": "AI coding agents, mobile release pipelines and Django deploys that just work. Claude Code setup, Expo App Store + Google Play pipelines, and Django deploy & fix.",
+    "og_image": "headshot.jpg",
+    "llms_summary": "Matt McCarthy is a full-stack software engineer based in Chicago, IL. He sets up Claude Code for repos and teams, builds Expo release pipelines to the App Store and Google Play, and deploys and fixes Django apps. {years}+ years building web applications in regulated healthcare and commercial environments.",
+    "llms_approach": "AI agents do the typing; he does the review. Work is delivered as small, tested pull requests with a plain-English description and a runbook, behind guardrails (hooks and permissions) that keep agents inside safe limits."
+  },
+  "profile": {
+    "name": "Matt McCarthy",
+    "tagline": "Web Application Developer",
+    "location": { "short": "Chicago, IL", "long": "Chicago, Illinois" },
+    "headshot": "headshot.jpg",
+    "headshot_alt": "Profile photo of Matt McCarthy",
+    "social": [
+      { "name": "LinkedIn", "handle": "in/mccarthycode", "href": "https://www.linkedin.com/in/mccarthycode", "icon": "linkedin" },
+      { "name": "GitHub", "handle": "mccarthycode", "href": "https://github.com/mccarthycode", "icon": "github" }
+    ],
+    "resume": { "name": "Resume", "handle": "PDF format", "href": "#TODO-resume-pdf", "icon": "file-earmark-person" },
+    "email": "matt@mattmccarthy.io"
+  },
+  "nav": [
+    { "id": "services", "label": "Services", "title": "Services", "llms": "Claude Code setup, Expo release pipeline, and Django deploy & fix, each booked on Fiverr" },
+    { "id": "work", "label": "Work", "title": "Work", "llms": "Approach, a video walkthrough and demo repos" },
+    { "id": "about", "label": "About", "title": "About", "llms": "Professional summary" }
+  ],
+  "extra_anchors": [
+    { "id": "skills", "title": "Skills", "llms": "Core competencies across frontend, backend, databases & cloud, DevOps, testing, and AI & agents" },
+    { "id": "experience", "title": "Experience", "llms": "Professional experience, 2018-present" }
+  ],
+  "hero": {
+    "heading": "I set up AI coding agents, mobile release pipelines, and Django deploys that just work.",
+    "intro": "Fixed-scope jobs for founders and small teams, each delivered as a **tested, readable pull request** with a runbook you can keep."
+  },
+  "services": [
+    {
+      "title": "Claude Code setup",
+      "icon": "claude",
+      "outcome": "Your repo, ready for AI coding agents to do real work without going off the rails.",
+      "deliverables": [
+        "A `CLAUDE.md` written for your codebase and conventions",
+        "Permissions and hooks that block risky commands before they run",
+        "Agent commits and PRs under their own bot identity, kept apart from yours",
+        "Project slash commands and skills for your common tasks",
+        "A short walkthrough so your team can maintain it"
+      ],
+      "price": "Starting at $100",
+      "fiverr_href": "#TODO-fiverr-claude-code"
+    },
+    {
+      "title": "Expo release pipeline",
+      "icon": "phone",
+      "outcome": "Merge to main and your app builds and ships to the App Store and Google Play, with no laptop involved.",
+      "deliverables": [
+        "EAS Build and EAS Submit configured for iOS and Android",
+        "GitHub Actions workflows for dev, staging and production",
+        "Signing credentials and store listings wired up",
+        "A release runbook your team can follow"
+      ],
+      "price": "Starting at $100",
+      "fiverr_href": "#TODO-fiverr-expo-pipeline"
+    },
+    {
+      "title": "Django deploy & fix",
+      "icon": "braces-asterisk",
+      "outcome": "Your Django app live, stable and deploying on every push.",
+      "deliverables": [
+        "Production settings: environment variables, static files, security headers",
+        "Gunicorn behind Nginx, or a managed platform such as DigitalOcean App Platform",
+        "PostgreSQL set up with migrations that run cleanly",
+        "The failing deploy or production bug found and fixed",
+        "A deployment runbook"
+      ],
+      "price": "Starting at $100",
+      "fiverr_href": "#TODO-fiverr-django"
+    }
+  ],
+  "work": {
+    "approach": {
+      "points": [
+        { "title": "Guardrails", "icon": "shield-check", "body": "Hooks and permissions stop agents before risky commands, and every agent commit is labeled as the agent's." },
+        { "title": "Tests", "icon": "list-check", "body": "Changes ship with tests or a check you can rerun, so \"it works\" is something you can verify." },
+        { "title": "Readable PRs", "icon": "git", "body": "Small pull requests with a plain-English description and a runbook. You approve every merge." }
+      ]
+    },
+    "demos": [
+      {
+        "repo": "claude-code-starter",
+        "blurb": "A drop-in Claude Code setup: `CLAUDE.md`, permissions and guardrail hooks. Clone it, run one command and your agent is working inside safe limits.",
+        "href": "#TODO-repo-claude-code-starter",
+        "screenshot": null,
+        "screenshot_alt": null
+      },
+      {
+        "repo": "expo-release-pipeline",
+        "blurb": "An Expo app that builds and submits to both stores from GitHub Actions. A merge to main produces store-ready iOS and Android builds.",
+        "href": "#TODO-repo-expo-release-pipeline",
+        "screenshot": null,
+        "screenshot_alt": null
+      },
+      {
+        "repo": "django-deploy-template",
+        "blurb": "A Django project with production settings, PostgreSQL and static files done right. Push to main and it deploys.",
+        "href": "#TODO-repo-django-deploy-template",
+        "screenshot": null,
+        "screenshot_alt": null
+      }
+    ],
+    "video": {
+      "title": "Video walkthrough",
+      "src": "demo.mp4",
+      "poster": null,
+      "captions": null
+    }
+  },
+  "about": {
+    "summary": [
+      "**Full-stack software engineer** in Chicago with {years}+ years building web applications in regulated **healthcare and commercial** environments, using **Angular, TypeScript and Python/Django** on **Docker, GCP and Kubernetes**.",
+      "Now building and shipping production software with **AI coding agents** every day, as founding engineer at ParkBuds, a mobile app live on iOS and Android built by two humans and a team of AI agents."
+    ],
+    "email_label": "Other inquiries:"
+  },
+  "skills": [
+    { "group": "Frontend", "icon": "display", "items": ["Angular", "React", "TypeScript", "JavaScript (ES5+)", "RxJS", "HTML5", "CSS3", "Bootstrap", "React Native", "Expo"] },
+    { "group": "Backend", "icon": "hdd-rack", "items": ["Python", "Django", "Flask", "Node.js", "REST APIs", "GraphQL", "Supabase", "Strapi"] },
+    { "group": "Databases & Cloud", "icon": "database", "items": ["SQL", "PostgreSQL", "MariaDB", "GCP", "AWS", "Azure", "DigitalOcean"] },
+    { "group": "DevOps & Tools", "icon": "tools", "items": ["Docker", "Kubernetes", "Git", "CI/CD", "Linux", "Microservices", "GitHub Actions", "EAS", "Tailscale"] },
+    { "group": "Testing", "icon": "list-check", "items": ["PyTest", "Unit Testing", "E2E Testing", "Testing Frameworks", "Code Review"] },
+    { "group": "AI & Agents", "icon": "robot", "items": ["Claude Code", "Cursor", "Copilot", "Paperclip", "Herdr", "n8n", "Ollama", "LiteLLM"] }
+  ],
+  "experience": [
+    {
+      "start": { "year": 2026, "month": null },
+      "end": null,
+      "company": "Slay Development LLC",
+      "company_note": null,
+      "role": ["Founding Engineer,", "Infrastructure & Release Engineering", "(ParkBuds)"],
+      "location": { "short": "Chicago, IL", "long": "Chicago, Illinois" },
+      "bullets": [
+        "Building and maintaining CI/CD, release, and infrastructure systems for a social app for theme-park fans, live on the App Store and Google Play (React Native, Supabase)",
+        "Running a multi-agent workflow where Claude Code, Cursor, and Grok agents (via Paperclip & Herdr) open and review PRs as their own GitHub Apps",
+        "Built guardrails for agent work, such as a hook that blocks commits lacking an explicit bot identity",
+        "Built the GitHub Actions + EAS release pipeline that ships iOS and Android builds to dev, staging, and production",
+        "Strengthened staging database access controls and added checks that catch migration drift before it reaches production"
+      ]
+    },
+    {
+      "start": { "year": 2025, "month": 1 },
+      "end": { "year": 2026, "month": 8 },
+      "company": "Independent Software Consultant",
+      "company_note": null,
+      "role": null,
+      "location": { "short": "Chicago, IL", "long": "Chicago, Illinois" },
+      "bullets": [
+        "schoolshopla.com (client): Refactored and redeployed a client site to DigitalOcean App Platform with deploy-on-push, using AI-authored pull requests under a dedicated bot identity enforced by a Claude Code hook",
+        "AI resume-tailoring pipeline: Built an n8n + LLM workflow that tailors resumes and cover letters; began productizing it as Role Stitch",
+        "Home lab and local AI: Ran 7 services on 3 machines over Tailscale; hosted local LLMs via Ollama and LiteLLM",
+        "Open source: Contributed to danielmiessler/LifeOS through issue tracking, and mentored a newer developer"
+      ]
+    },
+    {
+      "start": { "year": 2022, "month": 9 },
+      "end": { "year": 2025, "month": 1 },
+      "company": "Zimmer Biomet",
+      "company_note": "(acquired Medstrat)",
+      "role": "Software Engineer",
+      "location": { "short": "Downers Grove, IL", "long": "Downers Grove, Illinois" },
+      "bullets": [
+        "Engineered and maintained a regulated orthopedic imaging platform (PACS, HIPAA/FDA 21 CFR Part 11) used by over 20% of U.S. orthopedic surgeons, supporting a system archiving 1B+ medical images",
+        "Architected and delivered UI navigation features across 100+ clinical workflows in a high-stakes surgical planning platform serving 10,000+ daily active users",
+        "Refactored 15+ Python daemons orchestrating DICOM image processing pipelines, improving throughput and ensuring stability across systems managing 2+ petabytes of protected health information",
+        "Eliminated recurring pipeline failures through targeted performance profiling and code optimization, reducing incident frequency in critical surgical planning data workflows"
+      ]
+    },
+    {
+      "start": { "year": 2018, "month": 3 },
+      "end": { "year": 2022, "month": 9 },
+      "company": "McCarthy Code",
+      "company_note": "(Independent Consulting Practice)",
+      "role": "Owner & Full-Stack Developer",
+      "location": { "short": "Chicago, IL", "long": "Chicago, Illinois" },
+      "bullets": [
+        "Delivered 6 client engagements on time and within scope over 4 years, achieving 100% retention across contracts ranging from 3 to 18 months",
+        "Designed and launched a business-to-business platform serving 20+ Chicago small businesses, enabling local commerce connections across the Chicago metro area",
+        {
+          "text": "Built a reusable Angular/TypeScript component library and Django template system that reduced project scaffolding time by ~33% (3 weeks → 2 weeks) across 4+ repeat client engagements",
+          "sr": "Built a reusable Angular/TypeScript component library and Django template system that reduced project scaffolding time by approximately 33% (3 weeks to 2 weeks) across 4+ repeat client engagements"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "year": 2026,
+    "name": "Matt McCarthy"
+  }
+}

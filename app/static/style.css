@@ -163,3 +163,18 @@ nav {
 .dates {
   min-width: 160px;
 }
+
+/* Section nav on narrow screens: tighter pills so all three fit at 375px */
+
+@media (max-width: 991.98px) {
+  #nav-sections {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  #nav-sections .nav-link {
+    padding-left: .6rem;
+    padding-right: .6rem;
+    white-space: nowrap;
+  }
+}

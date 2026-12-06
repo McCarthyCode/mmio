@@ -1,3 +1,5 @@
+{% import '_macros.html' as m %}
+{%- set site_url = c.meta.site_url -%}
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="auto">
 
@@ -10,10 +12,20 @@
   <meta http-equiv="Content-Security-Policy"
         content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com; connect-src 'self' https://cdn.jsdelivr.net https://cloudflareinsights.com; object-src 'none';">
   <meta name="description"
-        content="Portfolio of Matt McCarthy, a full-stack developer based in Chicago, IL with 8+ years of experience in healthcare and commercial web applications.">
-  <title>Matt McCarthy | Full-stack Developer</title>
-  <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.ico') }}">
+        content="{{ c.meta.description }}">
+  <title>{{ c.meta.title }}</title>
 
+  <!-- Open Graph / social previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ site_url }}/">
+  <meta property="og:site_name" content="{{ c.profile.name }}">
+  <meta property="og:title" content="{{ c.meta.title }}">
+  <meta property="og:description"
+        content="{{ c.meta.og_description }}">
+  <meta property="og:image" content="{{ site_url }}{{ url_for('static', filename=c.meta.og_image) }}">
+  <meta property="og:image:alt" content="{{ c.profile.headshot_alt }}">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.ico') }}">
   <!-- Stylesheet: custom -->
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
@@ -58,353 +70,151 @@
                aria-label="Profile section">
         <div class="container mb-5">
           <div class="row">
-            <div id="about">
+            <div id="intro">
               <div id="title" class="col col-lg-3 d-lg-flex flex-column justify-content-between py-5 text-center">
                 <div class="mb-lg-5 mt-5 mt-lg-0">
-                  <h1>Matt McCarthy</h1>
+                  <h1>{{ c.profile.name }}</h1>
                   <img id="headshot"
-                       src="{{ url_for('static', filename='headshot.jpg') }}"
-                       alt="Profile photo of Matt McCarthy"
+                       src="{{ url_for('static', filename=c.profile.headshot) }}"
+                       alt="{{ c.profile.headshot_alt }}"
                        class="img-fluid mb-2 rounded-circle">
-                  <p class="visually-hidden">Web Application Developer based in Chicago, Illinois</p>
+                  <p class="visually-hidden">{{ c.profile.tagline }} based in {{ c.profile.location.long }}</p>
                   <p aria-hidden="true">
-                    <strong class="text-nowrap">Web Application Developer</strong><br />
-                    <span class="text-nowrap">Chicago, IL</span>
+                    <strong class="text-nowrap">{{ c.profile.tagline }}</strong><br />
+                    <span class="text-nowrap">{{ c.profile.location.short }}</span>
                   </p>
                   <nav class="justify-content-center mx-auto pt-2 px-lg-2 start-0 text-start top-0 w-100 z-1"
                        aria-label="Visual tabs for scrolling to sections within page">
                     <ul id="nav-sections"
                         class="card flex-lg-column flex-row fw-bold nav nav-pills px-3 py-2 rounded-4"
                         aria-label="Section headers">
-                      <li class="nav-item" aria-label="About">
-                        <a class="nav-link rounded-4" href="#about">About</a>
+                      {% for item in c.nav %}
+                      <li class="nav-item" aria-label="{{ item.title }}">
+                        <a class="nav-link rounded-4" href="#{{ item.id }}">{{ item.label }}</a>
                       </li>
-                      <li class="nav-item" aria-label="Skills">
-                        <a class="nav-link rounded-4" href="#skills">Skills</a>
-                      </li>
-                      <li class="nav-item" aria-label="Experience">
-                        <a class="nav-link rounded-4" href="#experience">Experience</a>
-                      </li>
+                      {% endfor %}
                     </ul>
                   </nav>
                 </div>
                 <ul class="flex-row gap-3 gap-lg-0 gap-xl-3 justify-content-center justify-content-lg-evenly justify-content-xl-center nav nav-pills py-2 social"
                     aria-label="External profile links">
+                  {% for s in c.profile.social + [c.profile.resume] %}
                   <li class="card nav-item rounded-4">
-                    <a href="https://www.linkedin.com/in/mccarthycode"
+                    <a href="{{ s.href }}"
                        class="nav-link rounded-4"
                        target="_blank"
                        rel="noopener noreferrer"
-                       aria-label="LinkedIn: in/mccarthycode"
+                       aria-label="{{ s.name }}: {{ s.handle }}"
                        data-bs-toggle="tooltip"
-                       data-bs-title="LinkedIn: in/mccarthycode">
-                      <i class="bi bi-linkedin fs-4"></i>
+                       data-bs-title="{{ s.name }}: {{ s.handle }}">
+                      <i class="bi bi-{{ s.icon }} fs-4"></i>
                     </a>
                   </li>
-                  <li class="card nav-item rounded-4">
-                    <a href="https://github.com/mccarthycode"
-                       class="nav-link rounded-4"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="GitHub: mccarthycode"
-                       data-bs-toggle="tooltip"
-                       data-bs-title="GitHub: mccarthycode">
-                      <i class="bi bi-github fs-4"></i>
-                    </a>
-                  </li>
-                  <li class="card nav-item rounded-4">
-                    <a href="mailto:matt@mattmccarthy.io"
-                       class="nav-link rounded-4"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="Email: matt@mattmccarthy.io"
-                       data-bs-toggle="tooltip"
-                       data-bs-title="Email: matt@mattmccarthy.io">
-                      <i class="bi bi-envelope-at fs-4"></i>
-                    </a>
-                  </li>
+                  {% endfor %}
                 </ul>
               </div>
-              <div class="col col-12 col-lg-9 mt-lg-5 offset-lg-3 ps-lg-5">
-                <h2 class="mb-4">Professional Summary</h2>
-                <div class="card pt-3 px-3 text-body-secondary">
-                  <p>
-                    <strong class="text-body">Full-stack Software Engineer</strong> with 8+ years of experience building enterprise web applications in regulated <strong class="text-body">healthcare and commercial</strong> environments.
-                  </p>
-                  <p>
-                    Now building and shipping production software with <strong class="text-body">AI coding agents</strong> every day, as founding engineer at ParkBuds, a mobile app live on iOS and Android built by two humans and a team of AI agents.
-                  </p>
-                  <p>
-                    Proficient in <strong class="text-body">Angular, TypeScript, and Python/Django</strong>, with hands-on experience in cloud-native infrastructure using <strong class="text-body">Docker, GCP, and Kubernetes</strong>.
-                  </p>
-                  <p>
-                    Designed and delivered <strong class="text-body">HIPAA and FDA 21 CFR Part 11</strong>-compliant systems supporting <strong class="text-body">10,000+ daily users</strong> across mission-critical healthcare platforms.
-                  </p>
+              <div id="hero" class="col col-12 col-lg-9 mt-lg-5 offset-lg-3 ps-lg-5">
+                <div class="card p-3">
+                  <h2 class="fs-4 mb-4">{{ c.hero.heading }}</h2>
+                  <p class="text-body-secondary m-0">{{ c.hero.intro | inline }}</p>
                 </div>
               </div>
             </div>
           </div>
           <div class="row">
+            <section id="services"
+                     class="col col-12 col-lg-9 offset-lg-3 ps-lg-5 pt-5"
+                     aria-labelledby="services-heading">
+              <h2 id="services-heading" class="mb-4 mt-5">Services</h2>
+              <div class="row row-cols-1 row-cols-xl-3 g-3">
+                {% for s in c.services %}
+                {{ m.service_card(s) }}
+                {% endfor %}
+              </div>
+            </section>
+          </div>
+          <div class="row">
+            <section id="work"
+                     class="col col-12 col-lg-9 offset-lg-3 ps-lg-5 pt-5"
+                     aria-labelledby="work-heading">
+              <h2 id="work-heading" class="mb-4 mt-5">Work</h2>
+
+              <h3 class="fs-4 my-3">Key approach</h3>
+              <div class="row row-cols-1 row-cols-md-3 g-3 mb-5">
+                {% for p in c.work.approach.points %}
+                {{ m.approach_card(p) }}
+                {% endfor %}
+              </div>
+
+              {% set video = c.work.video %}
+              <h3 class="fs-4 mb-3">{{ video.title }}</h3>
+              <div class="card mb-5 overflow-hidden p-0">
+                {#- No poster until the file exists, so the page doesn't request a missing image. #}
+                <div class="ratio ratio-16x9">
+                  <video controls
+                         preload="none"
+                         {% if video.poster %}poster="{{ url_for('static', filename=video.poster) }}"{% endif %}
+                         aria-label="{{ video.title }}">
+                    <source src="{{ url_for('static', filename=video.src) }}" type="video/mp4">
+                    {% if video.captions %}
+                    <track kind="captions" src="{{ url_for('static', filename=video.captions) }}" srclang="en" label="English" default>
+                    {% endif %}
+                  </video>
+                </div>
+              </div>
+
+              <h3 class="fs-4 mb-3">Demos</h3>
+              <div class="row row-cols-1 row-cols-xl-3 g-3 mb-5">
+                {% for d in c.work.demos %}
+                {{ m.demo_card(d) }}
+                {% endfor %}
+              </div>
+            </section>
+          </div>
+          <div id="about" class="row">
+            <div class="col col-12 col-lg-9 offset-lg-3 ps-lg-5 pt-5">
+              <h2 class="mb-4 mt-5">About</h2>
+              <div class="card pt-3 px-3 text-body-secondary">
+                {% for para in c.about.summary %}
+                <p>{{ para | inline }}</p>
+                {% endfor %}
+                <p>
+                  {% call m.external_link(c.profile.resume.href, 'link-body-emphasis fw-bold') -%}
+                    <i class="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i>Full resume (PDF)
+                  {%- endcall %}
+                </p>
+                <p class="small">
+                  {{ c.about.email_label }} <a class="link-body-emphasis" href="mailto:{{ c.profile.email }}">{{ c.profile.email }}</a>
+                </p>
+              </div>
+            </div>
             <div id="skills" class="col col-12 col-lg-9 offset-lg-3 ps-lg-5 pt-5">
               <h2 class="mb-4 mt-5">Core Competencies</h2>
               <div class="visually-hidden">
-                <h3>Frontend</h3>
-                <p>Angular, React, TypeScript, JavaScript (ES5+), RxJS, HTML5, CSS3, Bootstrap, React Native, Expo</p>
-                <h3>Backend</h3>
-                <p>Python, Django, Flask, Node.js, REST APIs, GraphQL, Supabase, Strapi</p>
-                <h3>Databases & Cloud</h3>
-                <p>SQL, PostgreSQL, MariaDB, GCP, AWS, Azure, DigitalOcean</p>
-                <h3>DevOps & Tools</h3>
-                <p>Docker, Kubernetes, Git, CI/CD, Linux, Microservices, GitHub Actions, EAS, Tailscale</p>
-                <h3>Testing</h3>
-                <p>PyTest, Unit Testing, E2E Testing, Testing Frameworks, Code Review</p>
-                <h3>AI & Agents</h3>
-                <p>Claude Code, Cursor, Copilot, Paperclip, Herdr, n8n, Ollama, LiteLLM</p>
+                {% for g in c.skills %}
+                <h3>{{ g.group }}</h3>
+                <p>{{ g['items'] | join(', ') }}</p>
+                {% endfor %}
               </div>
               <div class="container px-0" aria-hidden="true">
                 <div class="row row-cols-1 row-cols-lg-3 row-cols-sm-2 g-3">
-                  <div class="col">
-                    <div class="card h-100">
-                      <div class="card-body">
-                        <div class="align-items-baseline d-flex gap-2 justify-content-between mb-2" aria-hidden="true">
-                          <h3 class="fs-5">Frontend</h3>
-                          <i class="bi bi-display fs-4"></i>
-                        </div>
-                        <ul class="d-inline-flex flex-wrap gap-1 list-unstyled m-0">
-                          <li class="badge bg-body text-body-emphasis">Angular</li>
-                          <li class="badge bg-body text-body-emphasis">React</li>
-                          <li class="badge bg-body text-body-emphasis">TypeScript</li>
-                          <li class="badge bg-body text-body-emphasis">JavaScript (ES5+)</li>
-                          <li class="badge bg-body text-body-emphasis">RxJS</li>
-                          <li class="badge bg-body text-body-emphasis">HTML5</li>
-                          <li class="badge bg-body text-body-emphasis">CSS3</li>
-                          <li class="badge bg-body text-body-emphasis">Bootstrap</li>
-                          <li class="badge bg-body text-body-emphasis">React Native</li>
-                          <li class="badge bg-body text-body-emphasis">Expo</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col">
-                    <div class="card h-100">
-                      <div class="card-body">
-                        <div class="align-items-baseline d-flex gap-2 justify-content-between mb-2" aria-hidden="true">
-                          <h3 class="fs-5">Backend</h3>
-                          <i class="bi bi-hdd-rack fs-4"></i>
-                        </div>
-                        <ul class="d-inline-flex flex-wrap gap-1 list-unstyled m-0">
-                          <li class="badge bg-body text-body-emphasis">Python</li>
-                          <li class="badge bg-body text-body-emphasis">Django</li>
-                          <li class="badge bg-body text-body-emphasis">Flask</li>
-                          <li class="badge bg-body text-body-emphasis">Node.js</li>
-                          <li class="badge bg-body text-body-emphasis">REST APIs</li>
-                          <li class="badge bg-body text-body-emphasis">GraphQL</li>
-                          <li class="badge bg-body text-body-emphasis">Supabase</li>
-                          <li class="badge bg-body text-body-emphasis">Strapi</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col">
-                    <div class="card h-100">
-                      <div class="card-body">
-                        <div class="align-items-baseline d-flex gap-2 justify-content-between mb-2" aria-hidden="true">
-                          <h3 class="fs-5">Databases & Cloud</h3>
-                          <i class="bi bi-database fs-4"></i>
-                        </div>
-                        <ul class="d-inline-flex flex-wrap gap-1 list-unstyled m-0">
-                          <li class="badge bg-body text-body-emphasis">SQL</li>
-                          <li class="badge bg-body text-body-emphasis">PostgreSQL</li>
-                          <li class="badge bg-body text-body-emphasis">MariaDB</li>
-                          <li class="badge bg-body text-body-emphasis">GCP</li>
-                          <li class="badge bg-body text-body-emphasis">AWS</li>
-                          <li class="badge bg-body text-body-emphasis">Azure</li>
-                          <li class="badge bg-body text-body-emphasis">DigitalOcean</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col">
-                    <div class="card h-100">
-                      <div class="card-body">
-                        <div class="align-items-baseline d-flex gap-2 justify-content-between mb-2" aria-hidden="true">
-                          <h3 class="fs-5">DevOps & Tools</h3>
-                          <i class="bi bi-tools fs-4"></i>
-                        </div>
-                        <ul class="d-inline-flex flex-wrap gap-1 list-unstyled m-0">
-                          <li class="badge bg-body text-body-emphasis">Docker</li>
-                          <li class="badge bg-body text-body-emphasis">Kubernetes</li>
-                          <li class="badge bg-body text-body-emphasis">Git</li>
-                          <li class="badge bg-body text-body-emphasis">CI/CD</li>
-                          <li class="badge bg-body text-body-emphasis">Linux</li>
-                          <li class="badge bg-body text-body-emphasis">Microservices</li>
-                          <li class="badge bg-body text-body-emphasis">GitHub Actions</li>
-                          <li class="badge bg-body text-body-emphasis">EAS</li>
-                          <li class="badge bg-body text-body-emphasis">Tailscale</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col">
-                    <div class="card h-100">
-                      <div class="card-body">
-                        <div class="align-items-baseline d-flex gap-2 justify-content-between mb-2" aria-hidden="true">
-                          <h3 class="fs-5">Testing</h3>
-                          <i class="bi bi-list-check fs-4"></i>
-                        </div>
-                        <ul class="d-inline-flex flex-wrap gap-1 list-unstyled m-0">
-                          <li class="badge bg-body text-body-emphasis">PyTest</li>
-                          <li class="badge bg-body text-body-emphasis">Unit Testing</li>
-                          <li class="badge bg-body text-body-emphasis">E2E Testing</li>
-                          <li class="badge bg-body text-body-emphasis">Testing Frameworks</li>
-                          <li class="badge bg-body text-body-emphasis">Code Review</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col">
-                    <div class="card h-100">
-                      <div class="card-body">
-                        <div class="align-items-baseline d-flex gap-2 justify-content-between mb-2" aria-hidden="true">
-                          <h3 class="fs-5">AI & Agents</h3>
-                          <i class="bi bi-robot fs-4"></i>
-                        </div>
-                        <ul class="d-inline-flex flex-wrap gap-1 list-unstyled m-0">
-                          <li class="badge bg-body text-body-emphasis">Claude Code</li>
-                          <li class="badge bg-body text-body-emphasis">Cursor</li>
-                          <li class="badge bg-body text-body-emphasis">Copilot</li>
-                          <li class="badge bg-body text-body-emphasis">Paperclip</li>
-                          <li class="badge bg-body text-body-emphasis">Herdr</li>
-                          <li class="badge bg-body text-body-emphasis">n8n</li>
-                          <li class="badge bg-body text-body-emphasis">Ollama</li>
-                          <li class="badge bg-body text-body-emphasis">LiteLLM</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
+                  {% for g in c.skills %}
+                  {{ m.skill_card(g) }}
+                  {% endfor %}
                 </div>
               </div>
             </div>
             <div id="experience" class="col col-12 col-lg-9 offset-lg-3 ps-lg-5 py-5">
               <h2 class="mb-4 mt-5">Professional Experience</h2>
               <div class="visually-hidden">
-                <h3>2026 to present: Founding Engineer, Infrastructure &amp; Release Engineering (ParkBuds) at Slay Development LLC in Chicago, Illinois</h3>
-                <p>Building and maintaining CI/CD, release, and infrastructure systems for a social app for theme-park fans, live on the App Store and Google Play (React Native, Supabase)</p>
-                <p>Running a multi-agent workflow where Claude Code, Cursor, and Grok agents (via Paperclip &amp; Herdr) open and review PRs as their own GitHub Apps</p>
-                <p>Built guardrails for agent work, such as a hook that blocks commits lacking an explicit bot identity</p>
-                <p>Built the GitHub Actions + EAS release pipeline that ships iOS and Android builds to dev, staging, and production</p>
-                <p>Strengthened staging database access controls and added checks that catch migration drift before it reaches production</p>
-                <h3>2025 to 2026: Independent Software Consultant in Chicago, Illinois</h3>
-                <p>schoolshopla.com (client): Refactored and redeployed a client site to DigitalOcean App Platform with deploy-on-push, using AI-authored pull requests under a dedicated bot identity enforced by a Claude Code hook</p>
-                <p>AI resume-tailoring pipeline: Built an n8n + LLM workflow that tailors resumes and cover letters; began productizing it as Role Stitch</p>
-                <p>Home lab and local AI: Ran 7 services on 3 machines over Tailscale; hosted local LLMs via Ollama and LiteLLM</p>
-                <p>Open source: Contributed to danielmiessler/LifeOS through issue tracking, and mentored a newer developer</p>
-                <h3>2022 to 2025: Software Engineer at Zimmer Biomet (acquired Medstrat) in Downers Grove, Illinois</h3>
-                <p>Engineered and maintained a regulated orthopedic imaging platform (PACS, HIPAA/FDA 21 CFR Part 11) used by over 20% of U.S. orthopedic surgeons, supporting a system archiving 1B+ medical images</p>
-                <p>Architected and delivered UI navigation features across 100+ clinical workflows in a high-stakes surgical planning platform serving 10,000+ daily active users</p>
-                <p>Refactored 15+ Python daemons orchestrating DICOM image processing pipelines, improving throughput and ensuring stability across systems managing 2+ petabytes of protected health information</p>
-                <p>Eliminated recurring pipeline failures through targeted performance profiling and code optimization, reducing incident frequency in critical surgical planning data workflows</p>
-                <h3>2018 to 2022: Owner &amp; Full-Stack Developer at independent consulting practice McCarthy Code in Chicago, Illinois</h3>
-                <p>Successfully delivered 6 client engagements on time and within scope over 4 years, achieving 100% retention across contracts ranging from 3 to 18 months</p>
-                <p>Designed and launched a business-to-business platform serving 20+ Chicago small businesses, enabling local commerce connections across the Chicago metro area</p>
-                <p>Built a reusable Angular/TypeScript component library and Django template system that reduced project scaffolding time by approximately 33% (3 weeks to 2 weeks) across 4+ repeat client engagements</p>
+                {% for job in c.experience %}
+                {{ m.experience_sr(job) }}
+                {% endfor %}
               </div>
               <ul class="d-flex flex-column gap-4 list-unstyled" aria-hidden="true">
-                <li class="d-sm-flex">
-                  <p class="dates text-nowrap text-uppercase">2026 &ndash; present</p>
-                  <div>
-                    <h3 class="fs-5">
-                      <span class="text-nowrap">Slay Development LLC</span>
-                    </h3>
-                    <p>
-                      <span class="text-nowrap">Founding Engineer,</span> <span class="text-nowrap">Infrastructure &amp; Release Engineering</span> <span class="text-nowrap">(ParkBuds)</span> &mdash;
-                      <span class="text-nowrap">Chicago, IL</span>
-                    </p>
-                    <ul class="d-flex flex-column gap-3 list-unstyled text-secondary-emphasis">
-                      <li>Building and maintaining CI/CD, release, and infrastructure systems for a social app for theme-park fans, live on the App Store and Google Play (React Native, Supabase)</li>
-                      <li>Running a multi-agent workflow where Claude Code, Cursor, and Grok agents (via Paperclip &amp; Herdr) open and review PRs as their own GitHub Apps</li>
-                      <li>Built guardrails for agent work, such as a hook that blocks commits lacking an explicit bot identity</li>
-                      <li>Built the GitHub Actions + EAS release pipeline that ships iOS and Android builds to dev, staging, and production</li>
-                      <li>Strengthened staging database access controls and added checks that catch migration drift before it reaches production</li>
-                    </ul>
-                  </div>
-                </li>
-                <li class="d-sm-flex">
-                  <p class="dates text-nowrap text-uppercase">2025 &ndash; 2026</p>
-                  <div>
-                    <h3 class="fs-5">
-                      <span class="text-nowrap">Independent Software Consultant</span>
-                    </h3>
-                    <p>
-                      <span class="text-nowrap">Chicago, IL</span>
-                    </p>
-                    <ul class="d-flex flex-column gap-3 list-unstyled text-secondary-emphasis">
-                      <li>
-                        schoolshopla.com (client): Refactored and redeployed a client site to DigitalOcean App Platform with deploy-on-push, using AI-authored pull requests under a dedicated bot identity enforced by a Claude Code hook
-                      </li>
-                      <li>
-                        AI resume-tailoring pipeline: Built an n8n + LLM workflow that tailors resumes and cover letters; began productizing it as Role Stitch
-                      </li>
-                      <li>
-                        Home lab and local AI: Ran 7 services on 3 machines over Tailscale; hosted local LLMs via Ollama and LiteLLM
-                      </li>
-                      <li>
-                        Open source: Contributed to danielmiessler/LifeOS through issue tracking, and mentored a newer developer
-                      </li>
-                    </ul>
-                  </div>
-                </li>
-                <li class="d-sm-flex">
-                  <p class="dates text-nowrap text-uppercase">2022 &ndash; 2025</p>
-                  <div>
-                    <h3 class="fs-5">
-                      <span class="text-nowrap">Zimmer Biomet</span>
-                      <span class="text-nowrap">(acquired Medstrat)</span>
-                    </h3>
-                    <p>
-                      <span class="text-nowrap">Software Engineer</span> &mdash;
-                      <span class="text-nowrap">Downers Grove, IL</span>
-                    </p>
-                    <ul class="d-flex flex-column gap-3 list-unstyled text-secondary-emphasis">
-                      <li>
-                        Engineered and maintained a regulated orthopedic imaging platform (PACS, HIPAA/FDA 21 CFR Part 11) used by over 20% of U.S. orthopedic surgeons, supporting a system archiving 1B+ medical images
-                      </li>
-                      <li>
-                        Architected and delivered UI navigation features across 100+ clinical workflows in a high-stakes surgical planning platform serving 10,000+ daily active users
-                      </li>
-                      <li>
-                        Refactored 15+ Python daemons orchestrating DICOM image processing pipelines, improving throughput and ensuring stability across systems managing 2+ petabytes of protected health information
-                      </li>
-                      <li>
-                        Eliminated recurring pipeline failures through targeted performance profiling and code optimization, reducing incident frequency in critical surgical planning data workflows
-                      </li>
-                    </ul>
-                  </div>
-                </li>
-                <li class="d-sm-flex">
-                  <p class="dates text-nowrap text-uppercase">2018 &ndash; 2022</p>
-                  <div>
-                    <h3 class="fs-5">
-                      <span class="text-nowrap">McCarthy Code</span>
-                      <span class="text-nowrap">(Independent Consulting Practice)</span>
-                    </h3>
-                    <p>
-                      <span class="text-nowrap">Owner &amp; Full-Stack Developer</span> &mdash;
-                      <span class="text-nowrap">Chicago, IL</span>
-                    </p>
-                    <ul class="d-flex flex-column gap-3 list-unstyled text-secondary-emphasis">
-                      <li>
-                        Delivered 6 client engagements on time and within scope over 4 years, achieving 100% retention across contracts ranging from 3 to 18 months
-                      </li>
-                      <li>
-                        Designed and launched a business-to-business platform serving 20+ Chicago small businesses, enabling local commerce connections across the Chicago metro area
-                      </li>
-                      <li>
-                        Built a reusable Angular/TypeScript component library and Django template system that reduced project scaffolding time by ~33% (3 weeks &rightarrow; 2 weeks) across 4+ repeat client engagements
-                      </li>
-                    </ul>
-                  </div>
-                </li>
+                {% for job in c.experience %}
+                {{ m.experience_item(job) }}
+                {% endfor %}
               </ul>
             </div>
           </div>
@@ -413,9 +223,9 @@
     </div>
     <footer class="bg-body bg-opacity-50 py-5 text-center">
       <div class="container my-4">
-        <p class="mb-0 small visually-hidden">Copyright 2026 Matt McCarthy. All rights reserved.</p>
+        <p class="mb-0 small visually-hidden">Copyright {{ c.footer.year }} {{ c.footer.name }}. All rights reserved.</p>
         <p class="mb-0 small" aria-hidden="true">
-          <span class="text-nowrap">&copy; 2026 Matt McCarthy.</span>
+          <span class="text-nowrap">&copy; {{ c.footer.year }} {{ c.footer.name }}.</span>
           <span class="text-nowrap">All rights reserved.</span>
         </p>
       </div>

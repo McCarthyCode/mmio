@@ -89,12 +89,18 @@ jobs:
               commits=$SHA
             fi
             # "<number> <labels>" for each merged PR those commits belong to.
-            # A commit with no merged PR behind it is a direct push.
+            # A commit with no merged PR behind it is a direct push. GitHub can
+            # take a moment to link a just-merged commit to its PR, so an empty
+            # answer is asked again once before it counts as a direct push.
+            pr_query='.[] | select(.merged_at != null and .base.ref == "main") | "\(.number) \([.labels[].name] | join(","))"'
             lines=""
             direct=""
             for c in $commits; do
-              out=$(gh api "repos/$GH_REPO/commits/$c/pulls" \
-                --jq '.[] | select(.merged_at != null and .base.ref == "main") | "\(.number) \([.labels[].name] | join(","))"')
+              out=$(gh api "repos/$GH_REPO/commits/$c/pulls" --jq "$pr_query")
+              if [ -z "$out" ]; then
+                sleep 15
+                out=$(gh api "repos/$GH_REPO/commits/$c/pulls" --jq "$pr_query")
+              fi
               if [ -n "$out" ]; then
                 lines="$lines$out"$'\n'
               else
@@ -104,7 +110,8 @@ jobs:
             merged=$(printf '%s' "$lines" | sort -un)
 
             # Empty until something needs a release. "release:none" adds
-            # nothing; any other PR, labelled or not, is at least a patch.
+            # nothing unless the PR also carries another release label; any
+            # other PR, labelled or not, is at least a patch.
             bump=""
             skipped=""
             while read -r number labels; do
@@ -113,6 +120,7 @@ jobs:
               case ",$labels," in
                 *,release:major,*) bump="major" ;;
                 *,release:minor,*) [ "$bump" = major ] || bump="minor" ;;
+                *,release:patch,*) [ -n "$bump" ] || bump="patch" ;;
                 *,release:none,*) skipped="$skipped #$number" ;;
                 *) [ -n "$bump" ] || bump="patch" ;;
               esac

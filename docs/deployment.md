@@ -139,23 +139,28 @@ tags, such as `pr45-pre-rebase` or ones with leading zeros, are ignored) and bum
   push had no labelled PR behind it (a direct push);
 - **minor** or **major** if one of those PRs carries `release:minor` or
   `release:major`. The highest label wins.
-- **nothing** if every PR merged since the latest tag carries `release:none` and no
-  commit came without a PR. The run logs a notice and writes "No release" to its
-  summary. Those commits aren't lost: the next release starts its notes at the same
-  latest tag, so they're listed there, and `release:none` never raises or lowers that
-  release's bump.
+- **nothing** if every PR merged since the latest tag carries `release:none` (and no
+  other release label) and no commit came without a PR. The run logs a notice and
+  writes "No release" to its summary. Those commits aren't lost: the next release
+  starts its notes at the same latest tag, so they're listed there, and
+  `release:none` never raises or lowers that release's bump.
 
 Use `release:none` for a PR that changes only docs, config or CI, nothing the
 deployed site serves. Anything that changes the site, even a typo on a page, gets
 `release:patch` or higher.
 
 Every PR to `main` needs exactly one of `release:patch`, `release:minor`,
-`release:major` or `release:none`. `.github/workflows/release-label.yml` checks this on each PR, and
-re-checks whenever a label is added or removed: it fails with no release label or with
-more than one. It reads the labels from the event payload, so it makes no API call and
-its token has no permissions. The check fails red, but it only blocks the merge if
-it's marked required in `main`'s ruleset (see "CI and CD settings"). Dependabot's PRs
-get `release:patch` from `.github/dependabot.yml`.
+`release:major` or `release:none`. `.github/workflows/release-label.yml` checks this
+on each PR, and re-checks whenever a label is added or removed: it fails with no
+release label or with more than one. It reads the labels from the event payload, so it
+makes no API call and its token has no permissions. The check fails red, but it only
+blocks the merge if it's marked required in `main`'s ruleset (see "CI and CD
+settings"). Dependabot's PRs get `release:patch` from `.github/dependabot.yml`.
+
+A commit counts as a direct push when GitHub links it to no merged PR. Right after a
+merge that link can lag, so the workflow asks once more, 15 seconds later, before
+counting the commit as a direct push. If it still lags, a `release:none` merge
+publishes a patch; delete that release and its tag if it matters (runbook 56).
 
 It then runs `gh release create` on the pushed commit, with GitHub's generated notes
 since the previous tag, and marks the release as latest. The tag and release come from
@@ -175,7 +180,8 @@ since the latest tag, so a skipped PR's label still counts.
 To release by hand, or to pick the bump for a push that had no PR, run **Release**
 from the Actions tab and choose `patch`, `minor` or `major`. It releases the head of
 `main` if that isn't released yet, even if every PR since the latest tag is
-`release:none`. There's no `none` choice: running it by hand means you want a release.
+`release:none`. There's no `none` choice. Choosing `auto` by hand follows the label
+rules and can publish nothing; pick `patch`, `minor` or `major` to force a release.
 
 ### CI and CD settings
 
@@ -192,8 +198,8 @@ These live in GitHub and Cloudflare, not in the repo:
   - `CLOUDFLARE_ACCOUNT_ID`: the account ID, not the zone ID ("Account ID" in the
     zone's Overview sidebar).
 - **Labels `release:patch`, `release:minor`, `release:major` and `release:none`**
-  (Issues → Labels), for the release workflow and the release-label check. Dependabot's config refers to
-  `release:patch`, so it must exist.
+  (Issues → Labels), for the release workflow and the release-label check.
+  Dependabot's config refers to `release:patch`, so it must exist.
 - **Required status checks:** the "Protect default branch" ruleset can require the CI
   jobs, the "Exactly one release label" check and the "Runbook for this PR" check
   before merging. Without that, they report but don't block.

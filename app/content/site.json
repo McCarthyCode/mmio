@@ -91,6 +91,8 @@
         "blurb": "A drop-in Claude Code setup: `CLAUDE.md`, permissions and guardrail hooks. Clone it, run one command and your agent is working inside safe limits.",
         "href": "https://github.com/McCarthyCode/claude-code-starter",
         "screenshot": "demo-claude-code-starter.png",
+        "screenshot_width": 2560,
+        "screenshot_height": 1440,
         "screenshot_alt": "Terminal: the starter's guardrail hook blocks git push --force to main and cat .env"
       },
       {

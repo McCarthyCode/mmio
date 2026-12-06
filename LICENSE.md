@@ -7,6 +7,7 @@ This repository contains two distinct categories of work, each under a different
 The following files contain original creative and personal content and are **not** covered by the MIT License:
 
 - `app/content/site.json`
+- `app/static/demo-claude-code-starter.png`
 - `app/static/favicon.ico`
 - `app/static/headshot.jpg`
 - `app/static/triangles_dark.svg`

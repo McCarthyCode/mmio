@@ -60,6 +60,10 @@
           <img class="img-fluid rounded-3"
                src="{{ url_for('static', filename=d.screenshot) }}"
                alt="{{ d.screenshot_alt }}"
+               {%- if d.screenshot_width and d.screenshot_height %}
+               width="{{ d.screenshot_width }}"
+               height="{{ d.screenshot_height }}"
+               {%- endif %}
                loading="lazy">
           {% else %}
           <div class="bg-body-tertiary ratio ratio-16x9 rounded-3" aria-hidden="true">

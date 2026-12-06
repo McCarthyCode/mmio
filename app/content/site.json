@@ -89,7 +89,7 @@
       {
         "repo": "claude-code-starter",
         "blurb": "A drop-in Claude Code setup: `CLAUDE.md`, permissions and guardrail hooks. Clone it, run one command and your agent is working inside safe limits.",
-        "href": "#TODO-repo-claude-code-starter",
+        "href": "https://github.com/McCarthyCode/claude-code-starter",
         "screenshot": null,
         "screenshot_alt": null
       },

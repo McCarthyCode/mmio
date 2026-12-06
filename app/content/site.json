@@ -90,8 +90,8 @@
         "repo": "claude-code-starter",
         "blurb": "A drop-in Claude Code setup: `CLAUDE.md`, permissions and guardrail hooks. Clone it, run one command and your agent is working inside safe limits.",
         "href": "https://github.com/McCarthyCode/claude-code-starter",
-        "screenshot": null,
-        "screenshot_alt": null
+        "screenshot": "demo-claude-code-starter.png",
+        "screenshot_alt": "Terminal: the starter's guardrail hook blocks git push --force to main and cat .env"
       },
       {
         "repo": "expo-release-pipeline",

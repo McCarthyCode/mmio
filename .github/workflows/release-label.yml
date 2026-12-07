@@ -1,5 +1,6 @@
 # Checks that every PR to main carries exactly one release label, so the release
-# workflow knows which part of the version to bump. See docs/deployment.md
+# workflow knows which part of the version to bump, or that it should publish
+# nothing (release:none). See docs/deployment.md
 # ("Releases").
 #
 # The labels come from the event payload, so the job makes no API call and needs
@@ -32,7 +33,7 @@ jobs:
       - name: Check the PR's labels
         run: |
           set -euo pipefail
-          wanted='["release:patch", "release:minor", "release:major"]'
+          wanted='["release:patch", "release:minor", "release:major", "release:none"]'
           found=$(jq -r --argjson wanted "$wanted" \
             '[.[] | select(. as $l | $wanted | index($l))] | join(", ")' <<<"$LABELS")
           count=$(jq --argjson wanted "$wanted" \
@@ -44,8 +45,8 @@ jobs:
           fi
 
           if [ "$count" -eq 0 ]; then
-            echo "::error::This PR has no release label. Add exactly one of release:patch, release:minor or release:major."
+            echo "::error::This PR has no release label. Add exactly one of release:patch, release:minor, release:major or release:none."
           else
-            echo "::error::This PR has $count release labels ($found). Keep exactly one of release:patch, release:minor or release:major."
+            echo "::error::This PR has $count release labels ($found). Keep exactly one of release:patch, release:minor, release:major or release:none."
           fi
           exit 1

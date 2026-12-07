@@ -2,10 +2,12 @@
 # See docs/deployment.md ("Releases").
 #
 # The version is the latest vX.Y.Z tag with one part bumped. Every PR carries one
-# of "release:patch", "release:minor" or "release:major" (release-label.yml checks
-# this); a push with no labelled PR behind it is a patch.
+# of "release:patch", "release:minor", "release:major" or "release:none"
+# (release-label.yml checks this); a push with no labelled PR behind it is a patch.
 # The highest label across every PR merged since the latest tag wins, so a
-# label still counts when its own run was skipped.
+# label still counts when its own run was skipped. If every PR since the latest
+# tag is "release:none" (and no commit came without a PR), nothing is published;
+# the next release's notes and bump still cover those commits.
 # The release notes are GitHub's generated notes since the previous tag.
 #
 # The job writes only a tag and a release, with the workflow's own token. It
@@ -87,21 +89,58 @@ jobs:
               commits=$SHA
             fi
             # "<number> <labels>" for each merged PR those commits belong to.
-            merged=$(for c in $commits; do
-              gh api "repos/$GH_REPO/commits/$c/pulls" \
-                --jq '.[] | select(.merged_at != null and .base.ref == "main") | "\(.number) \([.labels[].name] | join(","))"'
-            done | sort -un)
+            # A commit with no merged PR behind it is a direct push. GitHub can
+            # take a moment to link a just-merged commit to its PR, so an empty
+            # answer is asked again once before it counts as a direct push.
+            pr_query='.[] | select(.merged_at != null and .base.ref == "main") | "\(.number) \([.labels[].name] | join(","))"'
+            lines=""
+            direct=""
+            for c in $commits; do
+              out=$(gh api "repos/$GH_REPO/commits/$c/pulls" --jq "$pr_query")
+              if [ -z "$out" ]; then
+                sleep 15
+                out=$(gh api "repos/$GH_REPO/commits/$c/pulls" --jq "$pr_query")
+              fi
+              if [ -n "$out" ]; then
+                lines="$lines$out"$'\n'
+              else
+                direct="yes"
+              fi
+            done
+            merged=$(printf '%s' "$lines" | sort -un)
 
-            bump="patch"
+            # Empty until something needs a release. "release:none" adds
+            # nothing unless the PR also carries another release label; any
+            # other PR, labelled or not, is at least a patch.
+            bump=""
+            skipped=""
             while read -r number labels; do
               [ -n "$number" ] || continue
               prs="$prs #$number"
               case ",$labels," in
                 *,release:major,*) bump="major" ;;
                 *,release:minor,*) [ "$bump" = major ] || bump="minor" ;;
-                *,release:patch,*) ;;  # already the floor
+                *,release:patch,*) [ -n "$bump" ] || bump="patch" ;;
+                *,release:none,*) skipped="$skipped #$number" ;;
+                *) [ -n "$bump" ] || bump="patch" ;;
               esac
             done <<<"$merged"
+            if [ -n "$direct" ] && [ -z "$bump" ]; then
+              bump="patch"
+            fi
+
+            if [ -z "$bump" ]; then
+              echo "::notice::Every PR merged since ${latest:-the start} is release:none (PRs:$skipped); nothing to release."
+              {
+                echo "### No release"
+                echo
+                echo "- Commit: \`$SHA\`"
+                echo "- Latest: ${latest:-none}"
+                echo "- Every PR merged since then is \`release:none\` (PRs:$skipped)."
+                echo "  The next release's notes and bump will cover these commits."
+              } >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
           fi
 
           IFS=. read -r major minor patch <<<"${latest#v}"

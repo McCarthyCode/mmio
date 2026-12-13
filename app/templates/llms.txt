@@ -1,17 +1,29 @@
-# Matt McCarthy
+# {{ c.profile.name }}
 
-> Portfolio and resume of Matt McCarthy, a full-stack software engineer based in Chicago, IL with 8+ years of experience building enterprise web applications in regulated healthcare and commercial environments.
+> {{ c.meta.llms_summary }}
 
-Full-stack Software Engineer proficient in Angular, TypeScript, and Python/Django, with hands-on experience in cloud-native infrastructure (Docker, GCP, Kubernetes). Designed and delivered HIPAA and FDA 21 CFR Part 11-compliant systems supporting 10,000+ daily users across mission-critical healthcare platforms.
+{{ c.meta.llms_approach }}
 
-## Profile
+## Services
 
-- [About]({{ site_url }}/#about): Professional summary and background
-- [Skills]({{ site_url }}/#skills): Core competencies across frontend, backend, databases & cloud, DevOps, testing, and AI & agents
-- [Experience]({{ site_url }}/#experience): Professional experience, 2018-present
+Each service is booked through Fiverr.
 
+{% for s in c.services -%}
+- [{{ s.title }}]({{ site_url }}/#services): {{ s.outcome | plain }} {{ s.price }}. Includes: {{ s.deliverables | map('plain') | join('; ') }}
+{% endfor %}
+## Work
+
+{% for d in c.work.demos -%}
+- [{{ d.repo }}]({{ site_url }}/#work): {{ d.blurb | plain }}
+{% endfor %}
+## Sections
+
+{% for a in c.nav + c.extra_anchors -%}
+- [{{ a.title }}]({{ site_url }}/#{{ a.id }}): {{ a.llms }}
+{% endfor %}
 ## Contact
 
-- [LinkedIn](https://www.linkedin.com/in/mccarthycode)
-- [GitHub](https://github.com/mccarthycode)
-- [Email](mailto:matt@mattmccarthy.io)
+{% for s in c.profile.social -%}
+- [{{ s.name }}]({{ s.href }})
+{% endfor -%}
+- [Email](mailto:{{ c.profile.email }})
